@@ -74,22 +74,53 @@ export default function Gamesgenre() {
           />
         </div>
 
-        {/* Grid แสดงรายการเกม */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {/* Vertical List of Games */}
+        <div>
           {filteredGames.length > 0 ? (
             filteredGames.map((game) => (
-              <div key={game.id} className="bg-white shadow-xl rounded-lg overflow-hidden transform transition duration-300 hover:scale-105">
-                <Link href={`/game/${game.id}`} className="block">
-                  <img
-                    src={game.background_image || "/default-image.jpg"}
-                    alt={game.name}
-                    className="w-full h-56 object-cover"
-                  />
-                  <div className="p-4">
+              <div key={game.id} className="bg-white shadow-xl rounded-lg overflow-hidden mb-6 flex items-center">
+                <Link href={`/game/${game.id}`} className="flex w-full">
+                  {/* Game Image on Left */}
+                  <div className="flex-shrink-0 w-32 h-32">
+                    <img
+                      src={game.background_image || "/default-image.jpg"}
+                      alt={game.name}
+                      className="w-full h-full object-cover rounded-l-lg"
+                    />
+                  </div>
+
+                  {/* Game Details on Right */}
+                  <div className="p-4 flex-grow">
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{game.name}</h3>
                     <p className="text-md text-gray-700 mt-2">
                       ⭐ Rating: {game.rating ? game.rating.toFixed(1) : "N/A"} / 5
                     </p>
+
+                    {/* Game Genre */}
+                    {game.genres && game.genres.length > 0 && (
+                      <div className="text-sm text-gray-600 mt-2">
+                        <strong>Genres: </strong>
+                        {game.genres.map((genre, index) => (
+                          <span key={genre.id}>
+                            {genre.name}
+                            {index < game.genres.length - 1 && ", "}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Game Description */}
+                    {game.description && (
+                      <p className="text-gray-600 mt-3">{game.description}</p>
+                    )}
+
+                    {/* Game Release Date */}
+                    {game.released && (
+                      <p className="text-sm text-gray-500 mt-3">
+                        <strong>Release Date: </strong>
+                        {new Date(game.released).toLocaleDateString()}
+                      </p>
+                    )}
                   </div>
                 </Link>
               </div>

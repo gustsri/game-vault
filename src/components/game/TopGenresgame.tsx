@@ -15,8 +15,6 @@ export default function TopGenresGame({ games }: { games: any[] }) {
 
   return (
     <div className="container mx-auto p-6">
-      <h1 className="text-4xl font-bold text-center mb-6 text-black">🎮 Top Genres Games 🎮</h1>
-
       {games.length > 0 ? (
         <div className="bg-gray-900 text-white p-6 rounded-lg shadow-lg">
           <div className="flex flex-col md:flex-row gap-8">
@@ -69,11 +67,15 @@ export default function TopGenresGame({ games }: { games: any[] }) {
                 )}
               </p>
               <div className="flex flex-wrap gap-2 mt-3">
-                {activeGame?.tags?.slice(0, 3).map((tag, index) => (
-                  <span key={index} className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
-                    {tag.name}
-                  </span>
-                ))}
+              {activeGame?.tags?.slice(0, 3).map((tag, index) => {
+                  console.log(tag.name); // Log the tag name
+                  return (
+                    <span key={index} className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                      {tag.name}
+                    </span>
+                  );
+                })}
+
               </div>
             </div>
           </div>
