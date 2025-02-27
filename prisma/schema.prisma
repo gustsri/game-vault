@@ -14,12 +14,18 @@ datasource db {
 }
 
 model User {
-  id       String @id @default(uuid())
-  name     String
-  email    String @unique
-  password String
-  createdAt DateTime @default(now())
-  comments  Comment[] // เชื่อมโยงกับคอมเมนต์ที่ผู้ใช้โพสต์
+  id           String         @id @default(uuid())
+  name         String
+  username     String         @unique // ✅ เพิ่ม username, unique เพื่อใช้เป็นชื่อผู้ใช้ที่ไม่ซ้ำกัน
+  email        String         @unique
+  password     String
+  profileImage String?        // ✅ เพิ่ม profileImage, Optional URL หรือ path ไปยังรูปโปรไฟล์
+  bio          String?        // ✅ เพิ่ม bio, Optional คำอธิบายตัวเอง
+  socialLinks  Json?          // ✅ เพิ่ม socialLinks, Optional JSON สำหรับเก็บ links social media ต่างๆ
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt // ✅ เพิ่ม updatedAt เพื่อ track การแก้ไขล่าสุด
+  comments     Comment[]
+  favoriteGames FavoriteGame[]  // ✅ Relation to Favorite Games
 }
 
 model Comment {
@@ -38,4 +44,14 @@ model Comment {
   @@index([gameId]) 
 }
 
+model FavoriteGame { // ✅ Define Model FavoriteGame
+  id     String @id @default(uuid())
+  userId String
+  gameId String
 
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([gameId])
+  @@map("favorite_games")
+}
