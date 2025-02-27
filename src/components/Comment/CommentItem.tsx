@@ -3,6 +3,8 @@ import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { CommentType } from "@/components/Comment/CommentSection";
 import IconButton from "@/components/ui/IconButton";
+import Link from 'next/link'; // ✅ Import Link from next/link
+
 
 interface CommentItemProps {
     comment: CommentType;
@@ -37,7 +39,11 @@ const CommentItem: React.FC<CommentItemProps> = ({
         <div key={comment.id} className="border-b py-4">
             <div className="flex justify-between items-start">
                 <div className="mr-4">
-                    <p className="font-bold">{comment.user?.name || "Unknown User"}</p>
+                    <Link href={`/profile/${comment.userId}`}> {/* ✅ Wrap ชื่อผู้ใช้ด้วย Link */}
+                        <p className="font-bold hover:underline cursor-pointer"> {/* ✅ Style link */}
+                            {comment.user?.name || "Unknown User"}
+                        </p>
+                    </Link>
                     <p className="text-sm text-gray-500">POSTED: {formatDate(comment.createdAt)}</p>
                     {comment.updatedAt && new Date(comment.createdAt).toISOString() !== new Date(comment.updatedAt).toISOString() && (
                         <p className="text-sm text-gray-500">last edited: {formatDate(comment.updatedAt)}</p>

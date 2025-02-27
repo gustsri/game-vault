@@ -1,10 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image"; // Import Image component สำหรับรูปภาพ
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { fetchGenres } from "@/utils/api/index";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
+
+// Import รูปภาพ Logo (เปลี่ยน path และชื่อไฟล์ให้ถูกต้อง)
+import logoImage from '../../../public/game-vault-logo.png';
 
 export default function Navbar() {
   const [genres, setGenres] = useState<any[]>([]);
@@ -31,75 +35,90 @@ export default function Navbar() {
   };
 
   const handleGenreClick = (e: React.MouseEvent) => {
-    e.preventDefault(); // ป้องกันไม่ให้เมนู "Genres" นำทางไปที่หน้าอื่น
-    setIsDropdownOpen((prev) => !prev); // สลับสถานะการเปิด/ปิด dropdown
+    e.preventDefault();
+    setIsDropdownOpen((prev) => !prev);
   };
 
   return (
-    <nav className="bg-black text-white shadow-md">
+    <nav className="bg-black text-white shadow-md"> {/* เปลี่ยนตรงนี้: bg-black */}
       <div className="container mx-auto flex justify-between items-center p-4">
-        <div className="text-xl font-bold">
-          <Link href="/">GAME VAULT</Link>
-        </div>
-        <div className="space-x-4 flex items-center">
-          <Link href="/" className="hover:underline">
+        {/* Logo */}
+        <Link href="/" className="flex items-center"> {/* จัด Logo และ Link ให้อยู่ด้วยกัน */}
+          <Image
+            src={logoImage} // ใช้รูปภาพ Logo ที่ Import มา
+            alt="Game Vault Logo"
+            width={40} // ปรับขนาด Logo ตามต้องการ
+            height={40}
+            className="mr-2" // เพิ่ม margin ขวาเล็กน้อย
+          />
+          <span className="font-bold text-xl tracking-tight">Game Vault</span> {/* ปรับ Font และ Tracking */}
+        </Link>
+
+        <div className="space-x-6 flex items-center"> {/* เพิ่ม space-x-6 ให้ดูโปร่งขึ้น */}
+          <Link href="/" className="hover:text-gray-300 transition duration-200"> {/* เปลี่ยน Hover effect */}
             Home
           </Link>
-          <Link href="/games" className="hover:underline">
-            All-Games
+          <Link href="/games" className="hover:text-gray-300 transition duration-200"> {/* เปลี่ยน Hover effect */}
+            All Games
           </Link>
 
-          {/* Dropdown for genres */}
+          {/* Genres Dropdown */}
           <div className="relative">
             <button
               onClick={handleGenreClick}
-              className="text-white hover:underline cursor-pointer"
+              className="text-white hover:text-gray-300 cursor-pointer transition duration-200"  // เปลี่ยน Hover effect
             >
               Genres
             </button>
             {isDropdownOpen && (
               <div
-                className="absolute left-0 mt-2 space-y-2 bg-black shadow-lg z-50 rounded-lg overflow-y-auto max-h-64 w-48 transition-all duration-300"
+                className="absolute left-0 mt-2 w-48 rounded-md shadow-lg z-10 bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none" // ปรับ Dropdown style
+                role="menu"
+                aria-orientation="vertical"
+                aria-labelledby="menu-button"
+                tabIndex={-1}
               >
-                {genres.length > 0 ? (
-                  genres.map((genre) => (
-                    <Link
-                      key={genre.id}
-                      href={`/genres/${genre.slug}`}
-                      className="block px-6 py-3 text-white hover:bg-gray-700 transition-colors"
-                    >
-                      {genre.name}
-                    </Link>
-                  ))
-                ) : (
-                  <p className="block px-6 py-3 text-gray-500">Loading...</p>
-                )}
+                <div className="py-1" role="none">
+                  {genres.length > 0 ? (
+                    genres.map((genre) => (
+                      <Link
+                        key={genre.id}
+                        href={`/genres/${genre.slug}`}
+                        className="block px-4 py-2 text-sm text-gray-200 hover:bg-gray-700 hover:text-white transition-colors" // ปรับ Dropdown item style
+                        role="menuitem"
+                      >
+                        {genre.name}
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="block px-4 py-2 text-sm text-gray-500" role="menuitem">Loading...</p>
+                  )}
+                </div>
               </div>
             )}
           </div>
 
           {session ? (
-            <>
-              <Link href="/account" className="hover:underline">
-                Account
+            <div className="flex items-center space-x-4"> {/* จัดกลุ่ม User info */}
+              <Link href="/account" className="font-medium hover:text-gray-300 transition duration-200"> {/* ปรับ style user name */}
+                <span className="font-bold">{session.user?.name}</span>
               </Link>
-              <span className="font-bold">{session.user?.name}</span>
               <button
                 onClick={handleLogout}
-                className="hover:underline text-red-400"
+                className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-200" // เปลี่ยน Logout button style
               >
                 Logout
               </button>
-            </>
+            </div>
           ) : (
-            <>
-              <Link href="/auth/signin" className="hover:underline">
+            <div className="space-x-4"> {/* จัดกลุ่ม Login/Signup */}
+              <Link href="/auth/signin" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-200"> {/* เปลี่ยน Login button style */}
                 Login
               </Link>
-              <Link href="/auth/signup" className="hover:underline">
+              <Link href="/auth/signup" className="text-blue-500 hover:text-blue-400 font-bold transition duration-200"> {/* เปลี่ยน Signup link style */}
                 Sign Up
               </Link>
-            </>
+            </div>
           )}
         </div>
       </div>
