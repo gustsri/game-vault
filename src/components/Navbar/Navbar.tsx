@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { fetchGenres } from "@/utils/api/index";
 import { useEffect, useState } from "react";
 
-// Import รูปภาพ Logo (เปลี่ยน path และชื่อไฟล์ให้ถูกต้อง)
+// Import รูปภาพ Logo (เปลี่ยน path และชื่อไฟล์ให้ถูกdsadsdต้อง)
 import logoImage from '../../../public/game-vault-logo.png';
 
 export default function Navbar() {
