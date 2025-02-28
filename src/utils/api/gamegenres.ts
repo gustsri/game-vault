@@ -11,24 +11,32 @@ export async function fetchGamesgenre(genre, page = 1, pageSize = 20) {
     const data = await res.json();
     const games = data.results;
 
-    // ดึง screenshots ของแต่ละเกม
-    const gamesWithScreenshots = await Promise.all(
+    // ดึง screenshots และ description ของแต่ละเกม
+    const gamesWithDetails = await Promise.all(
       games.map(async (game) => {
         try {
+          // ดึง screenshots
           const screenshotsRes = await fetch(`${BASE_URL}/games/${game.id}/screenshots?key=${API_KEY}`);
-          if (!screenshotsRes.ok) throw new Error("Failed to fetch screenshots");
+          const screenshotsData = screenshotsRes.ok ? await screenshotsRes.json() : { results: [] };
 
-          const screenshotsData = await screenshotsRes.json();
-          return { ...game, screenshots: screenshotsData.results }; // เพิ่ม screenshots ลงใน object เกม
+          // ดึงรายละเอียดเกมเพื่อเอา description
+          const detailsRes = await fetch(`${BASE_URL}/games/${game.id}?key=${API_KEY}`);
+          const detailsData = detailsRes.ok ? await detailsRes.json() : { description: "No description available." };
+
+          return {
+            ...game,
+            screenshots: screenshotsData.results,
+            description: detailsData.description_raw || "No description available.", // ใช้ description_raw เพื่อให้ไม่มี HTML
+          };
         } catch (error) {
-          console.error(`Error fetching screenshots for game ${game.id}:`, error);
-          return { ...game, screenshots: [] }; // ถ้าดึงไม่ได้ ให้ screenshots เป็น []
+          console.error(`Error fetching details for game ${game.id}:`, error);
+          return { ...game, screenshots: [], description: "No description available." };
         }
       })
     );
 
     return {
-      results: gamesWithScreenshots,
+      results: gamesWithDetails,
       hasMore: games.length === pageSize,
     };
   } catch (error) {

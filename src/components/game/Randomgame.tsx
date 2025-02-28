@@ -25,7 +25,7 @@ export default function RandomGames() {
     };
     loadRandomGames();
   }, []);
-
+  console.log(games)
   return (
     <div className="container mx-auto p-6">
       <h1 className="text-4xl font-bold text-center mb-6 text-black">🎮 Random Games 🎮</h1>
