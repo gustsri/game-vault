@@ -4,6 +4,8 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Navbar from "@/components/Navbar/Navbar";
+import Link from 'next/link'; // ✅ Import Link
+
 
 interface UserProfile {
   id: string;
@@ -16,7 +18,11 @@ interface UserProfile {
     twitter?: string | null;
     facebook?: string | null;
   } | null;
-  favoriteGames: any[]; // Adjust type based on your FavoriteGame model or data structure
+  favoriteGames: { // ✅ Update type for favoriteGames
+    externalGameId: number;
+    gameName: string;
+    backgroundImage: string | null; // ✅ Add backgroundImage to type
+  }[];
 }
 
 
@@ -116,14 +122,26 @@ const ProfilePage = () => {
                 </ul>
               </dd>
             </div>
-            {/* Favorite Games Section (ต้อง Implement เพิ่มเติม เช่น แสดงชื่อเกมจาก gameIds) */}
+            {/* ✅ Favorite Games Section - ปรับ UI แสดงรูปและชื่อเกมเป็น Link */}
             <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
               <dt className="text-sm font-medium text-gray-500">Favorite Games</dt>
               <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
                 {profile.favoriteGames && profile.favoriteGames.length > 0 ? (
-                  <ul>
-                    {profile.favoriteGames.map((game, index) => (
-                      <li key={index}>{game.gameId}</li> // Assuming favoriteGames is an array of { gameId: string }
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> {/* ✅ ใช้ grid layout */}
+                    {profile.favoriteGames.map((favGame) => (
+                      <li key={favGame.externalGameId} className="relative"> {/* ✅ Container สำหรับรูปและชื่อ */}
+                        <div className="aspect-w-16 aspect-h-9"> {/* ✅ Aspect ratio container */}
+                          <img
+                            src={favGame.backgroundImage || "/images/fallback-game-image.png"} // ✅ Use backgroundImage from API response, fallback image if null
+                            alt={favGame.gameName}
+                            className="object-cover rounded-md shadow-md"
+                            onError={(e: any) => { e.target.src = "/images/fallback-game-image.png"; }} // Fallback image on error
+                          />
+                        </div>
+                        <Link href={`/game/${favGame.externalGameId}`} className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 rounded-md hover:bg-opacity-75 transition-opacity duration-200"> {/* ✅ Link overlay */}
+                          <h4 className="text-white font-semibold text-center">{favGame.gameName}</h4> {/* ✅ ชื่อเกมเป็น Link */}
+                        </Link>
+                      </li>
                     ))}
                   </ul>
                 ) : (

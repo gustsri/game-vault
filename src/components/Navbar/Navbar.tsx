@@ -1,18 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image"; // Import Image component สำหรับรูปภาพ
+import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { fetchGenres } from "@/utils/api/index";
 import { useEffect, useState } from "react";
 
-// Import รูปภาพ Logo (เปลี่ยน path และชื่อไฟล์ให้ถูกdsadsdต้อง)
 import logoImage from '../../../public/game-vault-logo.png';
 
 export default function Navbar() {
   const [genres, setGenres] = useState<any[]>([]);
-  const { data: session } = useSession();
+  const { data: session, update } = useSession(); // เพิ่ม 'update' ตรงนี้
   const router = useRouter();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
@@ -39,26 +38,31 @@ export default function Navbar() {
     setIsDropdownOpen((prev) => !prev);
   };
 
+  // ฟังก์ชันสำหรับ Refresh Session (เรียกใช้เมื่อต้องการอัปเดตชื่อ)
+  const refreshSession = async () => {
+    await update(); // เรียกฟังก์ชัน update เพื่ออัปเดต Session
+  };
+
   return (
-    <nav className="bg-black text-white shadow-md"> {/* เปลี่ยนตรงนี้: bg-black */}
+    <nav className="bg-black text-white shadow-md">
       <div className="container mx-auto flex justify-between items-center p-4">
         {/* Logo */}
-        <Link href="/" className="flex items-center"> {/* จัด Logo และ Link ให้อยู่ด้วยกัน */}
+        <Link href="/" className="flex items-center">
           <Image
-            src={logoImage} // ใช้รูปภาพ Logo ที่ Import มา
+            src={logoImage}
             alt="Game Vault Logo"
-            width={40} // ปรับขนาด Logo ตามต้องการ
+            width={40}
             height={40}
-            className="mr-2" // เพิ่ม margin ขวาเล็กน้อย
+            className="mr-2"
           />
-          <span className="font-bold text-xl tracking-tight">Game Vault</span> {/* ปรับ Font และ Tracking */}
+          <span className="font-bold text-xl tracking-tight">Game Vault</span>
         </Link>
 
-        <div className="space-x-6 flex items-center"> {/* เพิ่ม space-x-6 ให้ดูโปร่งขึ้น */}
-          <Link href="/" className="hover:text-gray-300 transition duration-200"> {/* เปลี่ยน Hover effect */}
+        <div className="space-x-6 flex items-center">
+          <Link href="/" className="hover:text-gray-300 transition duration-200">
             Home
           </Link>
-          <Link href="/games" className="hover:text-gray-300 transition duration-200"> {/* เปลี่ยน Hover effect */}
+          <Link href="/games" className="hover:text-gray-300 transition duration-200">
             All Games
           </Link>
 
@@ -66,13 +70,13 @@ export default function Navbar() {
           <div className="relative">
             <button
               onClick={handleGenreClick}
-              className="text-white hover:text-gray-300 cursor-pointer transition duration-200"  // เปลี่ยน Hover effect
+              className="text-white hover:text-gray-300 cursor-pointer transition duration-200"
             >
               Genres
             </button>
             {isDropdownOpen && (
               <div
-                className="absolute left-0 mt-2 w-48 rounded-md shadow-lg z-10 bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none" // ปรับ Dropdown style
+                className="absolute left-0 mt-2 w-48 rounded-md shadow-lg z-10 bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none"
                 role="menu"
                 aria-orientation="vertical"
                 aria-labelledby="menu-button"
@@ -84,7 +88,7 @@ export default function Navbar() {
                       <Link
                         key={genre.id}
                         href={`/genres/${genre.slug}`}
-                        className="block px-4 py-2 text-sm text-gray-200 hover:bg-gray-700 hover:text-white transition-colors" // ปรับ Dropdown item style
+                        className="block px-4 py-2 text-sm text-gray-200 hover:bg-gray-700 hover:text-white transition-colors"
                         role="menuitem"
                       >
                         {genre.name}
@@ -98,24 +102,25 @@ export default function Navbar() {
             )}
           </div>
 
-          {session ? (
-            <div className="flex items-center space-x-4"> {/* จัดกลุ่ม User info */}
-              <Link href="/account" className="font-medium hover:text-gray-300 transition duration-200"> {/* ปรับ style user name */}
-                <span className="font-bold">{session.user?.name}</span>
+          {session && ( // แสดงชื่อและปุ่ม Logout เมื่อมี Session เท่านั้น
+            <div className="flex items-center space-x-4">
+              <Link href="/account" className="font-medium hover:text-gray-300 transition duration-200">
+                <span className="font-bold" onClick={refreshSession}>{session.user?.name}</span> {/* เรียก refreshSession เมื่อคลิก (หรือตามต้องการ) */}
               </Link>
               <button
                 onClick={handleLogout}
-                className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-200" // เปลี่ยน Logout button style
+                className="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-200"
               >
                 Logout
               </button>
             </div>
-          ) : (
-            <div className="space-x-4"> {/* จัดกลุ่ม Login/Signup */}
-              <Link href="/auth/signin" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-200"> {/* เปลี่ยน Login button style */}
+          )}
+          {!session && ( // แสดง Login/Signup เมื่อไม่มี Session
+            <div className="space-x-4">
+              <Link href="/auth/signin" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline transition duration-200">
                 Login
               </Link>
-              <Link href="/auth/signup" className="text-blue-500 hover:text-blue-400 font-bold transition duration-200"> {/* เปลี่ยน Signup link style */}
+              <Link href="/auth/signup" className="text-blue-500 hover:text-blue-400 font-bold transition duration-200">
                 Sign Up
               </Link>
             </div>

@@ -1,35 +1,75 @@
-// src\app\api\users\[userId]\route.ts
-import { NextRequest, NextResponse } from "next/server";
+// src/app/api/users/[userId]/route.ts
+import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { fetchGameDetails } from "@/utils/api/index"; // ✅ Import fetchGameDetails
 
-export async function GET(req: NextRequest, { params }: { params: { userId: string } }) {
-  const { userId } = params;
+export async function GET(
+  req: Request,
+  { params }: { params: { userId: string } }
+) {
+  const userId = params.userId;
 
   if (!userId) {
-    return NextResponse.json({ error: "Missing userId" }, { status: 400 });
+    return NextResponse.json({ message: "Missing userId" }, { status: 400 });
   }
 
   try {
-    const userProfile = await prisma.user.findUnique({
+    const user = await prisma.user.findUnique({
       where: { id: userId },
-      select: { // ✅ เลือก fields ที่ต้องการ return (profile info)
+      select: {
         id: true,
-        name: true,
         username: true,
-        profileImage: true,
+        name: true,
         bio: true,
+        profileImage: true,
         socialLinks: true,
-        favoriteGames: true, // หรือจะ fetch ชื่อเกมจาก gameIds อีกทีก็ได้
+        favoriteGames: { // ✅ Include favoriteGames relation
+          select: {
+            externalGameId: true,
+            gameName: true,
+          },
+        },
       },
     });
 
-    if (!userProfile) {
-      return NextResponse.json({ error: "User profile not found" }, { status: 404 });
+    if (!user) {
+      return NextResponse.json({ message: "User not found" }, { status: 404 });
     }
 
-    return NextResponse.json(userProfile);
+    // Fetch background images for favorite games from RAWG API
+    const favoriteGamesWithImages = await Promise.all(
+      user.favoriteGames.map(async (favGame) => {
+        try {
+          const gameDetails = await fetchGameDetails(favGame.externalGameId.toString()); // ✅ Fetch game details from RAWG API
+          return {
+            ...favGame,
+            backgroundImage: gameDetails?.background_image || null, // ✅ Add backgroundImage from API response
+          };
+        } catch (error) {
+          console.error(`Error fetching details for game ID ${favGame.externalGameId}:`, error);
+          return {
+            ...favGame,
+            backgroundImage: null, // Set backgroundImage to null if fetch fails
+          };
+        }
+      })
+    );
+
+    const profileData = {
+      ...user,
+      favoriteGames: favoriteGamesWithImages, // ✅ Replace favoriteGames with data including images
+    };
+
+
+    return NextResponse.json(profileData, { status: 200 });
+
   } catch (error) {
     console.error("Error fetching user profile:", error);
-    return NextResponse.json({ error: "Error fetching user profile" }, { status: 500 });
+    return NextResponse.json(
+      { message: "Error fetching user profile" },
+      { status: 500 }
+    );
+  } finally {
+    await prisma.$disconnect();
   }
 }

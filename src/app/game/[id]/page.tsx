@@ -8,15 +8,20 @@ import CommentSection from "@/components/Comment/CommentSection";
 import GameTrailers from "@/components/GameDetails/GameTrailers";
 import GameStores from "@/components/GameDetails/GameStores";
 import GameAdditions from "@/components/GameDetails/GameAdditions";
-import { format } from 'date-fns'; // Import ฟังก์ชัน format
-import { enUS } from 'date-fns/locale'; // Import locale ของ date-fns
+import { format } from 'date-fns';
+import { enUS } from 'date-fns/locale';
+import { useSession } from "next-auth/react";
+// ✅ Import React Icons
+import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai';
 
 export default function GameDetailPage() {
-  const [game, setGame] = useState(null);
+  const [game, setGame] = useState<any>(null); // 📌 Define type for game state
   const { id } = useParams() as { id: string };
   const [isExpanded, setIsExpanded] = useState(false);
   const [showAllTags, setShowAllTags] = useState(false);
   const truncatedDescription = game?.description_raw?.slice(0, 300) || "";
+  const { data: session } = useSession();
+  const [isFavorite, setIsFavorite] = useState(false);
 
   const fetchData = useCallback(async () => {
     if (!id) return;
@@ -28,9 +33,60 @@ export default function GameDetailPage() {
     }
   }, [id]);
 
+  const handleFavoriteToggle = async () => {
+    if (!session?.user) {
+      alert("You must be logged in to favorite games.");
+      return;
+    }
+
+    const method = isFavorite ? "DELETE" : "POST";
+
+    try {
+      const res = await fetch('/api/favorite/favorite-game', {
+        method,
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ gameId: id }),
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData?.message || `Failed to toggle favorite: ${res.status}`);
+      }
+
+      setIsFavorite(!isFavorite);
+
+    } catch (error: any) {
+      console.error("Error toggling favorite:", error.message);
+      alert(`Error toggling favorite: ${error.message}`);
+    }
+  };
+
+
   useEffect(() => {
+    const fetchFavoriteStatus = async () => {
+      if (session?.user) {
+        try {
+          const res = await fetch(`/api/favorite/favorite-status?gameId=${id}`); 
+          if (!res.ok) {
+            throw new Error(`Failed to fetch favorite status: ${res.status}`);
+          }
+          const data = await res.json();
+          setIsFavorite(data.isFavorite || false);
+        } catch (error) {
+          console.error("Error fetching favorite status:", error);
+          setIsFavorite(false);
+        }
+      } else {
+        setIsFavorite(false);
+      }
+    };
+
     fetchData();
-  }, [fetchData]);
+    fetchFavoriteStatus();
+  }, [fetchData, session, id]);
+
 
   if (!game) {
     return <p className="text-center text-gray-500">Loading game details...</p>;
@@ -47,33 +103,32 @@ export default function GameDetailPage() {
 
         {/* Grid Layout */}
         <div className="grid grid-cols-8 gap-6">
-          <div className="col-span-1"></div> {/* ช่องซ้ายว่าง */}
+          <div className="col-span-1"></div>
 
-          {/* แถว 1: Trailer + Screenshots (4 ช่อง) | รูปเกม (2 ช่อง) */}
+          {/* Row 1: Trailer + Screenshots (4 columns) | Game Image + Info (2 columns) */}
           <div className="col-span-4">
             <GameTrailers gameId={id} />
           </div>
 
           <div className="col-span-2">
-            <img src={game.background_image} alt={game.name} className="w-full h-48 object-cover rounded-lg shadow-lg" />
+            <div className="flex justify-between items-center">
+              <img src={game.background_image} alt={game.name} className="w-full h-48 object-cover rounded-lg shadow-lg" />
+              <button onClick={handleFavoriteToggle} aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}>
+                {isFavorite ? <AiFillHeart className="h-6 w-6 text-red-500 fill-current" /> : <AiOutlineHeart className="h-6 w-6 text-gray-500" />} {/* ✅ Use React Icons */}
+              </button>
+            </div>
             <h2 className="text-4xl font-extrabold my-6">{game.name}</h2>
 
-            {/* Using grid for the specific layout */}
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <h3 className="text-lg font-bold"> Ratings</h3>
-                {/* <p>Metacritic: {game.metacritic ?? "N/A"}</p> */}
                 <p>rating: {game.rating ?? "N/A"}</p>
- 
 
                 <h3 className="text-lg font-bold mt-4"> Released</h3>
-                <p>{game.released}</p>
-                {format(new Date(game.released), 'dd MMM yyyy', { locale: enUS })}
+                <p>{format(new Date(game.released), 'dd MMM yyyy', { locale: enUS })}</p>
 
                 <h3 className="text-lg font-bold mt-4"> Genres</h3>
                 <p>{game.genres.map((genre) => genre.name).join(", ")}</p>
-
-
               </div>
 
               <div>
@@ -83,10 +138,10 @@ export default function GameDetailPage() {
             </div>
           </div>
 
-          <div className="col-span-1"></div> {/* ช่องขวาว่าง */}
+          <div className="col-span-1"></div>
         </div>
 
-        {/* แถว 2: ABOUT THIS GAME (4 ช่อง) | Game Info (1 ช่อง) | Platforms (1 ช่อง) */}
+        {/* Row 2: ABOUT THIS GAME (4 columns) | Game Info (1 columns) | Platforms (1 columns) */}
         <div className="grid grid-cols-8 gap-6 mt-6">
           <div className="col-span-1"></div>
 
@@ -111,22 +166,21 @@ export default function GameDetailPage() {
             </button>
           </div>
 
-
           <div className="col-span-1"></div>
         </div>
 
-        {/* แถว 3: GameStores (4 ช่อง) | Tags (2 ช่อง) */}
+        {/* Row 3: GameStores (4 columns) | Empty (2 columns) */}
         <div className="grid grid-cols-8 gap-6 mt-6">
           <div className="col-span-1"></div>
           <div className="col-span-4">
             <GameStores gameId={id} />
           </div>
-
-
+          <div className="col-span-3"></div> {/* Empty column */}
           <div className="col-span-1"></div>
         </div>
 
-        {/* แถว 4: System Requirements (3 ช่อง) | Reddit (3 ช่อง) */}
+
+        {/* Row 4: System Requirements (3 columns) | Reddit (3 columns) */}
         <div className="grid grid-cols-8 gap-6 mt-6">
           <div className="col-span-1"></div>
           <div className="col-span-3">
@@ -146,7 +200,7 @@ export default function GameDetailPage() {
           <div className="col-span-1"></div>
         </div>
 
-        {/* แถว 5: GameAdditions (6 ช่อง) */}
+        {/* Row 5: GameAdditions (6 columns) */}
         <div className="grid grid-cols-8 gap-6 mt-6">
           <div className="col-span-1"></div>
           <div className="col-span-6">
@@ -155,7 +209,7 @@ export default function GameDetailPage() {
           <div className="col-span-1"></div>
         </div>
 
-        {/* แถว 6: Comment Section (6 ช่อง) */}
+        {/* Row 6: Comment Section (6 columns) */}
         <div className="grid grid-cols-8 gap-6 mt-6">
           <div className="col-span-1"></div>
           <div className="col-span-6">
@@ -164,7 +218,6 @@ export default function GameDetailPage() {
           <div className="col-span-1"></div>
         </div>
 
-        {/* <GameDevelopmentTeam gameId={id} /> */}
       </div>
     </main>
   );

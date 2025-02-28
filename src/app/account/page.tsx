@@ -5,6 +5,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar/Navbar";
+import Link from 'next/link'; // ✅ Import Link from next/link
 
 export default function AccountPage() {
   const { data: session, status } = useSession();
@@ -20,6 +21,7 @@ export default function AccountPage() {
   const [socialLinks, setSocialLinks] = useState<any>({ website: "", twitter: "", facebook: "" });
   const [favoriteGames, setFavoriteGames] = useState<string[]>([]);
   const [isEditing, setIsEditing] = useState(false);
+  const [favoriteGameList, setFavoriteGameList] = useState<any[]>([]); // ✅ State สำหรับ Favorite Game List
 
   useEffect(() => {
     if (status === "authenticated") {
@@ -45,11 +47,28 @@ export default function AccountPage() {
           setMessage("Failed to load account information."); // Handle error appropriately
         }
       };
+      const fetchFavoriteGamesList = async () => { // ✅ Function fetch favorite games
+        try {
+          const res = await fetch('/api/account/favorite-games'); // ✅ เรียก API /api/account/favorite-games
+          if (!res.ok) {
+            throw new Error(`HTTP error! status: ${res.status}`);
+          }
+          const favoriteGamesData = await res.json();
+          console.log("API Favorite Games Data:", favoriteGamesData); // Log API response เพื่อตรวจสอบ
+          setFavoriteGameList(favoriteGamesData); // ✅ Set favoriteGameList state
+        } catch (error) {
+          console.error("Error fetching favorite games list:", error);
+          setMessage("Failed to load favorite games.");
+        }
+      };
+
       fetchAccountData();
+      fetchFavoriteGamesList(); // ✅ เรียก fetchFavoriteGamesList ด้วย
     } else if (status === "unauthenticated") {
       router.push("/auth/signin");
     }
   }, [status, router]); // ✅ Dependency array คือ status และ router (เอา session ออก)
+
 
 
   const handleUpdate = async (e: React.FormEvent) => {
@@ -80,6 +99,31 @@ export default function AccountPage() {
     setIsEditing(true); // ✅ Enable editing mode
   };
 
+
+  const handleRemoveFavorite = async (gameIdToRemove: number) => { // ✅ Function handleRemoveFavorite
+    try {
+      const res = await fetch('/api/favorite/favorite-game', { // ✅ เรียก API /api/favorite/favorite-game (DELETE)
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ gameId: gameIdToRemove.toString() }), // ✅ ส่ง gameIdToRemove ไปใน body
+      });
+
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData?.message || `Failed to remove favorite game: ${res.status}`);
+      }
+
+      setFavoriteGameList(prevList => prevList.filter(game => game.externalGameId !== gameIdToRemove)); // ✅ Update favoriteGameList state
+
+      setMessage("Game removed from favorites."); // ✅ แสดง success message
+      // Optionally, you can also update `isFavorite` state in GameDetailPage if needed
+    } catch (error: any) {
+      console.error("Error removing favorite game:", error.message);
+      setMessage(`Error removing favorite game: ${error.message}`); // ✅ แสดง error message
+    }
+  };
 
   return (
     <>
@@ -248,22 +292,8 @@ export default function AccountPage() {
                     </div>
                   </div>
 
-                  {/* Favorite Games Input */}
-                  <div className="col-span-6">
-                    <label htmlFor="favoriteGames" className="block text-sm font-medium text-gray-700">
-                      Favorite Games (IDs - comma separated)
-                    </label>
-                    <input
-                      type="text"
-                      id="favoriteGames"
-                      value={favoriteGames.join(", ") || ""}
-                      onChange={(e) => setFavoriteGames(e.target.value.split(",").map(id => id.trim()))}
-                      className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                      placeholder="Enter your favorite game IDs, separated by commas"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
-                    />
-                  </div>
                 </div>
+
               </div>
               <div className="px-4 py-3 bg-gray-50 text-right sm:px-6 flex justify-between"> {/* ✅ Flex container for buttons */}
                 <button
@@ -274,7 +304,34 @@ export default function AccountPage() {
                   {isEditing ? "Update Account" : "Edit Account"} {/* ✅ Conditional button text */}
                 </button>
               </div>
+
             </form>
+
+            {/* ✅ Favorite Games Section - ปรับ UI Link */}
+            <div className="mt-8">
+              <h3 className="text-lg font-medium leading-6 text-gray-900">Favorite Games</h3>
+              <ul className="mt-4">
+                {favoriteGameList.map((favGame) => (
+                  <li key={favGame.externalGameId} className="bg-gray-100 p-4 rounded-md mb-2 flex items-center justify-between">
+                    <div>
+                      <h4 className="font-semibold">{favGame.gameName}</h4>
+                      {/* ✅ เปลี่ยนจาก <p> เป็น <Link> */}
+                      <Link href={`/game/${favGame.externalGameId}`} className="text-blue-500 text-sm hover:underline cursor-pointer">
+                        View Detail Game
+                      </Link>
+                    </div>
+                    <button
+                      onClick={() => handleRemoveFavorite(favGame.externalGameId)}
+                      className="bg-red-500 text-white p-2 rounded-md text-sm hover:bg-red-600 focus:outline-none"
+                    >
+                      Remove
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              {favoriteGameList.length === 0 && <p className="text-gray-500 mt-2">No favorite games added yet.</p>}
+            </div>
+
           </div>
         </div>
       </div>
