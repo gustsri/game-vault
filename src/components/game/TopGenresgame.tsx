@@ -12,7 +12,7 @@ export default function TopGenresGame({ games }: { games: any[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const activeGame = games[activeIndex];
   const truncatedDescription = activeGame?.description_raw?.slice(0, 200) || "";
-
+  console.log(activeGame)
   return (
     <div className="container mx-auto p-6">
       {games.length > 0 ? (
@@ -68,7 +68,7 @@ export default function TopGenresGame({ games }: { games: any[] }) {
               </p>
               <div className="flex flex-wrap gap-2 mt-3">
               {activeGame?.tags?.slice(0, 3).map((tag, index) => {
-                  console.log(tag.name); // Log the tag name
+                  // console.log(tag.name); // Log the tag name
                   return (
                     <span key={index} className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
                       {tag.name}
