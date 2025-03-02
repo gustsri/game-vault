@@ -26,11 +26,12 @@ export default function PopularGames() {
     };
 
     loadPopularGenres();
+    
   }, []);
-
+  
   return (
     <div className="container mx-auto p-6">
-      <h1 className="text-4xl font-bold text-center mb-8 text-gray-900">🔥 Popular Genres 🔥</h1>
+      <h1 className="text-4xl font-bold text-center mb-8 text-gray-900"> Genres </h1>
 
       {loading ? (
         <p className="text-center text-lg text-gray-600">Loading...</p>
@@ -54,6 +55,7 @@ export default function PopularGames() {
             <SwiperSlide key={genre.id} className="p-2">
               <div className="bg-white shadow-xl rounded-lg overflow-hidden transform transition duration-300 hover:scale-105">
                 <a href={`/genres/${genre.name}`} className="block">
+                
                   <img
                     src={genre.screenshots?.[0]?.image || "/default-image.jpg"} // Using first screenshot image if available
                     alt={genre.name}
@@ -61,9 +63,7 @@ export default function PopularGames() {
                   />
                   <div className="p-4">
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{genre.name}</h3>
-                    <div className="text-sm text-gray-600">
-                      <span className="font-semibold">Description:</span> {genre.description || "No description available"}
-                    </div>
+                    
                   </div>
                 </a>
               </div>
