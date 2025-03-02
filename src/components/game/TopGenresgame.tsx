@@ -70,11 +70,14 @@ export default function TopGenresGame({ games }: { games: any[] }) {
               )}
             </p>
             <div className="flex flex-wrap gap-2 mt-3">
-              {activeGame?.tags?.slice(0, 3).map((tag, index) => (
-                <span key={index} className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
-                  {tag.name}
-                </span>
-              ))}
+              {activeGame?.tags
+                ?.filter(tag => tag.language === "eng") // กรองเฉพาะแท็กที่เป็นภาษาอังกฤษ
+                ?.slice(0, 3)
+                .map((tag, index) => (
+                  <span key={index} className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                    {tag.name}
+                  </span>
+                ))}
             </div>
           </div>
         </div>
