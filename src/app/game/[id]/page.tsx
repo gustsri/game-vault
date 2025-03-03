@@ -13,6 +13,7 @@ import { enUS } from 'date-fns/locale';
 import { useSession } from "next-auth/react";
 // ✅ Import React Icons
 import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai';
+import Loading from "../loading";
 
 export default function GameDetailPage() {
   const [game, setGame] = useState<any>(null); // 📌 Define type for game state
@@ -68,7 +69,7 @@ export default function GameDetailPage() {
     const fetchFavoriteStatus = async () => {
       if (session?.user) {
         try {
-          const res = await fetch(`/api/favorite/favorite-status?gameId=${id}`); 
+          const res = await fetch(`/api/favorite/favorite-status?gameId=${id}`);
           if (!res.ok) {
             throw new Error(`Failed to fetch favorite status: ${res.status}`);
           }
@@ -89,7 +90,8 @@ export default function GameDetailPage() {
 
 
   if (!game) {
-    return <p className="text-center text-gray-500">Loading game details...</p>;
+    // return <p className="text-center text-gray-500">Loading game details...</p>;
+    return Loading();
   }
 
   const pcPlatform = game?.platforms?.find((p) => p.platform.id === 4);
@@ -101,28 +103,27 @@ export default function GameDetailPage() {
       <div className="w-full px-6">
         <br></br><br></br>
 
-        {/* Grid Layout */}
-        <div className="grid grid-cols-8 gap-6">
-          <div className="col-span-1"></div>
+        {/* Main Grid Container */}
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-6 gap-6">
 
-          {/* Row 1: Trailer + Screenshots (4 columns) | Game Image + Info (2 columns) */}
-          <div className="col-span-4">
+          {/* Row 1: Trailer + Screenshots (Full width on small, 4 columns on medium+) | Game Image + Info (Full width on small, 2 columns on medium+) */}
+          <div className="md:col-span-4">
             <GameTrailers gameId={id} />
           </div>
 
-          <div className="col-span-2">
-            <div className="flex justify-between items-center">
-              <img src={game.background_image} alt={game.name} className="w-full h-48 object-cover rounded-lg shadow-lg" />
+          <div className="md:col-span-2">
+            <div className="flex md:block justify-between items-center mb-4 md:mb-0"> {/* Stack on small screens */}
+              <img src={game.background_image} alt={game.name} className="w-full h-48 object-cover rounded-lg shadow-lg mb-4 md:mb-6" />
               <button onClick={handleFavoriteToggle} aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}>
-                {isFavorite ? <AiFillHeart className="h-6 w-6 text-red-500 fill-current" /> : <AiOutlineHeart className="h-6 w-6 text-gray-500" />} {/* ✅ Use React Icons */}
+                {isFavorite ? <AiFillHeart className="h-6 w-6 text-red-500 fill-current" /> : <AiOutlineHeart className="h-6 w-6 text-gray-500" />}
               </button>
             </div>
-            <h2 className="text-4xl font-extrabold my-6">{game.name}</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold my-4 md:my-6">{game.name}</h2>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4"> {/* Stack genres and platforms on small */}
               <div>
                 <h3 className="text-lg font-bold"> Ratings</h3>
-                <p>rating: {game.rating ?? "N/A"}</p>
+                <p>Rating: {game.rating ?? "N/A"}</p>
 
                 <h3 className="text-lg font-bold mt-4"> Released</h3>
                 <p>{format(new Date(game.released), 'dd MMM yyyy', { locale: enUS })}</p>
@@ -138,14 +139,9 @@ export default function GameDetailPage() {
             </div>
           </div>
 
-          <div className="col-span-1"></div>
-        </div>
 
-        {/* Row 2: ABOUT THIS GAME (4 columns) | Game Info (1 columns) | Platforms (1 columns) */}
-        <div className="grid grid-cols-8 gap-6 mt-6">
-          <div className="col-span-1"></div>
-
-          <div className="col-span-4 bg-white p-4 rounded-lg">
+          {/* Row 2: ABOUT THIS GAME (Full width on small, 4 columns on medium+) | Tags (Full width on small, 2 columns on medium+) */}
+          <div className="md:col-span-4 bg-white p-4 rounded-lg">
             <h3 className="text-lg font-bold">ABOUT THIS GAME</h3>
             <p>{isExpanded ? game.description_raw : truncatedDescription}</p>
             {game.description_raw.length > 300 && (
@@ -154,7 +150,7 @@ export default function GameDetailPage() {
               </button>
             )}
           </div>
-          <div className="col-span-2">
+          <div className="md:col-span-2 mt-6 md:mt-0"> {/* Add margin-top on small screens for spacing */}
             <h3 className="text-lg font-bold">Tags</h3>
             <div className="flex flex-wrap gap-2">
               {(showAllTags ? game.tags : game.tags.slice(0, 4)).map((tag) => (
@@ -166,24 +162,16 @@ export default function GameDetailPage() {
             </button>
           </div>
 
-          <div className="col-span-1"></div>
-        </div>
 
-        {/* Row 3: GameStores (4 columns) | Empty (2 columns) */}
-        <div className="grid grid-cols-8 gap-6 mt-6">
-          <div className="col-span-1"></div>
-          <div className="col-span-4">
+          {/* Row 3: GameStores (Full width on small, 4 columns on medium+) | Empty (2 columns on medium+) */}
+          <div className="md:col-span-4">
             <GameStores gameId={id} />
           </div>
-          <div className="col-span-3"></div> {/* Empty column */}
-          <div className="col-span-1"></div>
-        </div>
+          <div className="md:col-span-2"></div> {/* Empty column */}
 
 
-        {/* Row 4: System Requirements (3 columns) | Reddit (3 columns) */}
-        <div className="grid grid-cols-8 gap-6 mt-6">
-          <div className="col-span-1"></div>
-          <div className="col-span-3">
+          {/* Row 4: System Requirements (Full width on small, 3 columns on medium+) | Reddit (Full width on small, 3 columns on medium+) */}
+          <div className="md:col-span-3">
             <h3 className="text-lg font-bold">System Requirements (PC)</h3>
             {requirements ? (
               <details>
@@ -193,31 +181,24 @@ export default function GameDetailPage() {
               </details>
             ) : <p>No system requirements available</p>}
           </div>
-          <div className="col-span-3">
+          <div className="md:col-span-3">
             <h3 className="text-lg font-bold">Reddit</h3>
             {game.reddit_url && <a href={game.reddit_url} className="text-blue-500">Visit Reddit Community</a>}
           </div>
-          <div className="col-span-1"></div>
-        </div>
 
-        {/* Row 5: GameAdditions (6 columns) */}
-        <div className="grid grid-cols-8 gap-6 mt-6">
-          <div className="col-span-1"></div>
-          <div className="col-span-6">
+
+          {/* Row 5: GameAdditions (Full width on small, 6 columns on medium+) */}
+          <div className="md:col-span-6">
             <GameAdditions />
           </div>
-          <div className="col-span-1"></div>
-        </div>
 
-        {/* Row 6: Comment Section (6 columns) */}
-        <div className="grid grid-cols-8 gap-6 mt-6">
-          <div className="col-span-1"></div>
-          <div className="col-span-6">
+
+          {/* Row 6: Comment Section (Full width on small, 6 columns on medium+) */}
+          <div className="md:col-span-6">
             <CommentSection gameId={id} />
           </div>
-          <div className="col-span-1"></div>
-        </div>
 
+        </div>
       </div>
     </main>
   );

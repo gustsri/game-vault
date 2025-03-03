@@ -1,11 +1,11 @@
-// \src\app\profile\[userId]\page.tsx
 "use client";
 
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Navbar from "@/components/Navbar/Navbar";
-import Link from 'next/link'; // ✅ Import Link
-
+import Link from 'next/link';
+import Image from 'next/image';
+import { FaFacebook, FaTwitter, FaLink } from 'react-icons/fa'; // ✅ Import React Icons for social links
 
 interface UserProfile {
   id: string;
@@ -18,13 +18,12 @@ interface UserProfile {
     twitter?: string | null;
     facebook?: string | null;
   } | null;
-  favoriteGames: { // ✅ Update type for favoriteGames
+  favoriteGames: {
     externalGameId: number;
     gameName: string;
-    backgroundImage: string | null; // ✅ Add backgroundImage to type
+    backgroundImage: string | null;
   }[];
 }
-
 
 const ProfilePage = () => {
   const params = useParams();
@@ -58,98 +57,110 @@ const ProfilePage = () => {
   }, [userId]);
 
   if (loading) {
-    return <div>Loading profile...</div>;
+    return <div className="text-center py-8">Loading profile...</div>;
   }
 
   if (error) {
-    return <div>Error: {error}</div>;
+    return <div className="text-center py-8 text-red-500">Error: {error}</div>;
   }
 
   if (!profile) {
-    return <div>Profile not found.</div>;
+    return <div className="text-center py-8">Profile not found.</div>;
   }
 
   return (
     <>
       <Navbar />
-      <div className="max-w-3xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
-        <div className="px-4 sm:px-0">
-          <h3 className="text-lg font-medium leading-6 text-gray-900">User Profile</h3>
-          <p className="mt-1 text-sm text-gray-600">
-            View public profile information.
-          </p>
-        </div>
-        <div className="mt-6 border-t border-gray-200">
-          <dl className="divide-y divide-gray-200">
-            <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm font-medium text-gray-500">Name</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{profile.name}</dd>
+      {/* ✅ Add background color to the whole page */}
+      <div className="bg-gray-50 py-10">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          {/* Profile Header Section */}
+          <div className="bg-white shadow overflow-hidden sm:rounded-lg mb-6">
+            <div className="px-4 py-5 sm:px-6">
+              <h2 className="text-2xl font-bold leading-tight text-gray-900">
+                {profile.name} <span className="text-gray-500 font-normal">(@{profile.username})</span>
+              </h2>
+              <p className="mt-1 max-w-2xl text-sm text-gray-500">
+                Public profile information.
+              </p>
             </div>
-            <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm font-medium text-gray-500">Username</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{profile.username}</dd>
+            <div className="border-t border-gray-200">
+              <dl>
+                <div className="bg-gray-50 px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                  <dt className="text-sm font-medium text-gray-500">Bio</dt>
+                  <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{profile.bio || <span className="text-gray-400 italic">No bio provided.</span>}</dd>
+                </div>
+                <div className="bg-white px-4 py-5 sm:grid sm:grid-cols-3 sm:gap-4 sm:px-6">
+                  <dt className="text-sm font-medium text-gray-500">Social Links</dt>
+                  <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
+                    <ul className="flex space-x-4">
+                      {profile.socialLinks?.website && (
+                        <li>
+                          <Link href={profile.socialLinks.website} target="_blank" rel="noopener noreferrer" aria-label="Website" className="text-gray-500 hover:text-gray-700">
+                            <FaLink className="h-6 w-6" />
+                          </Link>
+                        </li>
+                      )}
+                      {profile.socialLinks?.twitter && (
+                        <li>
+                          <Link href={profile.socialLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="text-blue-500 hover:text-blue-700">
+                            <FaTwitter className="h-6 w-6" />
+                          </Link>
+                        </li>
+                      )}
+                      {profile.socialLinks?.facebook && (
+                        <li>
+                          <Link href={profile.socialLinks.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="text-blue-600 hover:text-blue-800">
+                            <FaFacebook className="h-6 w-6" />
+                          </Link>
+                        </li>
+                      )}
+                      {!profile.socialLinks?.website && !profile.socialLinks?.twitter && !profile.socialLinks?.facebook && (
+                        <li><span className="text-gray-400 italic">No social links provided.</span></li>
+                      )}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
             </div>
-            <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm font-medium text-gray-500">Bio</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">{profile.bio || "No bio provided."}</dd>
+          </div>
+
+          {/* Favorite Games Section */}
+          <div className="bg-white shadow overflow-hidden sm:rounded-lg">
+            <div className="px-4 py-5 sm:px-6">
+              <h3 className="text-lg font-medium leading-tight text-gray-900">
+                Favorite Games
+              </h3>
+              <p className="mt-1 text-sm text-gray-500">
+                Games that this user has marked as favorites.
+              </p>
             </div>
-            <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm font-medium text-gray-500">Profile Image</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                {profile.profileImage ? (
-                  <img src={profile.profileImage} alt="Profile" className="rounded-full h-12 w-12" />
-                ) : (
-                  <span>No profile image set.</span>
-                )}
-              </dd>
-            </div>
-            <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm font-medium text-gray-500">Social links</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                <ul className="space-y-2">
-                  {profile.socialLinks?.website && (
-                    <li><a href={profile.socialLinks.website} target="_blank" rel="noopener noreferrer">Website</a></li>
-                  )}
-                  {profile.socialLinks?.twitter && (
-                    <li><a href={profile.socialLinks.twitter} target="_blank" rel="noopener noreferrer">Twitter</a></li>
-                  )}
-                  {profile.socialLinks?.facebook && (
-                    <li><a href={profile.socialLinks.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
-                  )}
-                  {!profile.socialLinks?.website && !profile.socialLinks?.twitter && !profile.socialLinks?.facebook && (
-                    <li>No social links provided.</li>
-                  )}
+            <div className="border-t border-gray-200 px-4 py-5 sm:px-6">
+              {profile.favoriteGames && profile.favoriteGames.length > 0 ? (
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {profile.favoriteGames.map((favGame) => (
+                    <li key={favGame.externalGameId} className="relative rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200">
+                      <div className="aspect-w-16 aspect-h-9">
+                        <img
+                          src={favGame.backgroundImage || "/images/fallback-game-image.png"}
+                          alt={favGame.gameName}
+                          className="object-cover rounded-t-lg"
+                          onError={(e: any) => { e.target.src = "/images/fallback-game-image.png"; }}
+                        />
+                      </div>
+                      <Link href={`/game/${favGame.externalGameId}`} className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 hover:bg-opacity-70 transition-opacity duration-200 rounded-lg">
+                        <h4 className="text-white font-semibold text-lg text-center px-4">{favGame.gameName}</h4>
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
-              </dd>
+              ) : (
+                <div className="py-6 text-center text-gray-500">No favorite games listed.</div>
+              )}
             </div>
-            {/* ✅ Favorite Games Section - ปรับ UI แสดงรูปและชื่อเกมเป็น Link */}
-            <div className="py-4 sm:grid sm:grid-cols-3 sm:gap-4">
-              <dt className="text-sm font-medium text-gray-500">Favorite Games</dt>
-              <dd className="mt-1 text-sm text-gray-900 sm:mt-0 sm:col-span-2">
-                {profile.favoriteGames && profile.favoriteGames.length > 0 ? (
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"> {/* ✅ ใช้ grid layout */}
-                    {profile.favoriteGames.map((favGame) => (
-                      <li key={favGame.externalGameId} className="relative"> {/* ✅ Container สำหรับรูปและชื่อ */}
-                        <div className="aspect-w-16 aspect-h-9"> {/* ✅ Aspect ratio container */}
-                          <img
-                            src={favGame.backgroundImage || "/images/fallback-game-image.png"} // ✅ Use backgroundImage from API response, fallback image if null
-                            alt={favGame.gameName}
-                            className="object-cover rounded-md shadow-md"
-                            onError={(e: any) => { e.target.src = "/images/fallback-game-image.png"; }} // Fallback image on error
-                          />
-                        </div>
-                        <Link href={`/game/${favGame.externalGameId}`} className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 rounded-md hover:bg-opacity-75 transition-opacity duration-200"> {/* ✅ Link overlay */}
-                          <h4 className="text-white font-semibold text-center">{favGame.gameName}</h4> {/* ✅ ชื่อเกมเป็น Link */}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <span>No favorite games listed.</span>
-                )}
-              </dd>
-            </div>
-          </dl>
+          </div>
+
         </div>
       </div>
     </>

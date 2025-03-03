@@ -191,7 +191,7 @@ export default function AccountPage() {
 
                   <div className="col-span-6 sm:col-span-3">
                     <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                      New Password (leave blank to keep current)
+                      New Password
                     </label>
                     <input
                       type="password"
@@ -220,7 +220,7 @@ export default function AccountPage() {
 
                   {/* Profile Image, Bio, Social Links fields */}
 
-                  <div className="col-span-6">
+                  {/* <div className="col-span-6">
                     <label htmlFor="profileImage" className="block text-sm font-medium text-gray-700">
                       Profile Image URL
                     </label>
@@ -233,7 +233,7 @@ export default function AccountPage() {
                       placeholder="URL to your profile image"
                       disabled={!isEditing} // ✅ Disable input based on isEditing state
                     />
-                  </div>
+                  </div> */}
 
                   <div className="col-span-6">
                     <label htmlFor="bio" className="block text-sm font-medium text-gray-700">
