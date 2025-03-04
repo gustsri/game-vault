@@ -6,6 +6,7 @@
   --background: #ffffff;
   --foreground: #171717;
 }
+
 /* Loading Css */
 @keyframes movingLine {
   0% {
@@ -13,7 +14,8 @@
     width: 0;
   }
 
-  33.3%, 66% {
+  33.3%,
+  66% {
     opacity: 0.8;
     width: 100%;
   }
@@ -26,8 +28,8 @@
   }
 
   100% {
-   opacity: 0;
-   width: 0;
+    opacity: 0;
+    width: 0;
   }
 }
 
@@ -37,7 +39,8 @@
     opacity: 0;
   }
 
-  33.3%, 66% {
+  33.3%,
+  66% {
     transform: translateX(0);
     opacity: 1;
   }
@@ -52,41 +55,56 @@
   .animate-moving-line {
     animation: movingLine 2.4s infinite ease-in-out;
   }
+
   .animate-move-letters {
     animation: moveLetters 2.4s infinite ease-in-out;
   }
+
   .delay-\[0\.1s\] {
     animation-delay: 0.1s;
   }
+
   .delay-\[0\.2s\] {
     animation-delay: 0.2s;
   }
+
   .delay-\[0\.3s\] {
     animation-delay: 0.3s;
   }
+
   .delay-\[0\.4s\] {
     animation-delay: 0.4s;
   }
+
   .delay-\[0\.5s\] {
     animation-delay: 0.5s;
   }
+
   .delay-\[0\.6s\] {
     animation-delay: 0.6s;
   }
+
   .delay-\[0\.7s\] {
     animation-delay: 0.7s;
   }
+
   .delay-\[0\.8s\] {
     animation-delay: 0.8s;
   }
+
   .delay-\[0\.9s\] {
     animation-delay: 0.9s;
-    }
-  .delay-\[1s\] { /* ✅ แก้ไข delay-[0.10s] เป็น delay-[1s] */
+  }
+
+  .delay-\[1s\] {
+    /* ✅ แก้ไข delay-[0.10s] เป็น delay-[1s] */
     animation-delay: 1s;
   }
-  .radial-gradient-bg { /* ✅ Custom Tailwind class for gradient */
-    background-image: radial-gradient( circle farthest-corner at 10% 20%,  rgb(255, 255, 255) 0.1%, rgb(255, 255, 255) 94.2% ); /* ✅ (Optional) Gradient สีฟ้าเขียวเดิม */
+
+  .radial-gradient-bg {
+    /* ✅ Custom Tailwind class for gradient */
+    background-image: radial-gradient(circle farthest-corner at 10% 20%, rgb(255, 255, 255) 0.1%, rgb(255, 255, 255) 94.2%);
+    /* ✅ (Optional) Gradient สีฟ้าเขียวเดิม */
     background-size: 100%;
   }
 }

@@ -177,44 +177,44 @@ export default function Navbar() {
           </Link>
 
           {/* Genres Dropdown for Mobile */}
-          
-          {/* <div className="relative flex justify-start md:block">
-  <button
-    onClick={handleGenreClick}
-    className="text-white hover:text-gray-300 cursor-pointer transition duration-200"
-  >
-    Genres
-  </button>
 
-  {isDropdownOpen && (
-    <div
-      className="absolute left-0 mt-6 w-full rounded-md shadow-lg z-10 bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none"
-      role="menu"
-      aria-orientation="vertical"
-      aria-labelledby="menu-button"
-      tabIndex={-1}
-    >
-      <div className="py-1 max-h-60 overflow-y-auto" role="none">
-        {genres.length > 0 ? (
-          genres.map((genre) => (
-            <Link
-              key={genre.id}
-              href={`/genres/${genre.slug}`}
-              className="block px-4 py-2 text-sm text-gray-200 hover:bg-gray-700 hover:text-white transition-colors"
-              role="menuitem"
+          <div className="relative flex justify-start md:block">
+            <button
+              onClick={handleGenreClick}
+              className="text-white hover:text-gray-300 cursor-pointer transition duration-200"
             >
-              {genre.name}
-            </Link>
-          ))
-        ) : (
-          <p className="block px-4 py-2 text-sm text-gray-500" role="menuitem">
-            Loading...
-          </p>
-        )}
-      </div>
-    </div>
-  )}
-</div> */}
+              Genres
+            </button>
+
+            {isDropdownOpen && (
+              <div
+                className="absolute left-0 mt-6 w-full rounded-md shadow-lg z-10 bg-gray-800 ring-1 ring-black ring-opacity-5 focus:outline-none"
+                role="menu"
+                aria-orientation="vertical"
+                aria-labelledby="menu-button"
+                tabIndex={-1}
+              >
+                <div className="py-1 max-h-60 overflow-y-auto" role="none">
+                  {genres.length > 0 ? (
+                    genres.map((genre) => (
+                      <Link
+                        key={genre.id}
+                        href={`/genres/${genre.slug}`}
+                        className="block px-4 py-2 text-sm text-gray-200 hover:bg-gray-700 hover:text-white transition-colors"
+                        role="menuitem"
+                      >
+                        {genre.name}
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="block px-4 py-2 text-sm text-gray-500" role="menuitem">
+                      Loading...
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+          </div>
 
           {/* User Session Links for Mobile */}
           {session && (

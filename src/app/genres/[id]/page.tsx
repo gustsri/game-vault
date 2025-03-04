@@ -198,68 +198,68 @@ export default function Gamesgenre() {
                   </div>
                   <div className="ml-4 flex-grow">
                     <h3 className="text-lg font-semibold text-gray-900">{game.name}</h3>
-        <div className="max-w-screen-lg mx-auto">
-  {filteredGames.length > 0 ? (
-    filteredGames.map((game) => (
-      <Link key={game.id} href={`/game/${game.id}`} passHref>
-        <div
-          className="bg-gray-100 shadow-md rounded-lg overflow-hidden mb-4 flex items-center p-4 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
-        >
-          <div className="w-32 h-32 flex-shrink-0">
-            <img
-              src={game.background_image || "/default-image.jpg"}
-              alt={game.name}
-              className="w-full h-full object-cover rounded-md"
-            />
-          </div>
-          <div className="ml-4 flex-grow">
-            <h3 className="text-lg font-semibold text-gray-900">{game.name}</h3>
+                    <div className="max-w-screen-lg mx-auto">
+                      {filteredGames.length > 0 ? (
+                        filteredGames.map((game) => (
+                          <Link key={game.id} href={`/game/${game.id}`} passHref>
+                            <div
+                              className="bg-gray-100 shadow-md rounded-lg overflow-hidden mb-4 flex items-center p-4 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer"
+                            >
+                              <div className="w-32 h-32 flex-shrink-0">
+                                <img
+                                  src={game.background_image || "/default-image.jpg"}
+                                  alt={game.name}
+                                  className="w-full h-full object-cover rounded-md"
+                                />
+                              </div>
+                              <div className="ml-4 flex-grow">
+                                <h3 className="text-lg font-semibold text-gray-900">{game.name}</h3>
 
-                    {/* Rating */}
-                    <p className="text-sm text-gray-700">⭐ Rating: {game.rating ? game.rating.toFixed(2) : "N/A"}</p>
+                                {/* Rating */}
+                                <p className="text-sm text-gray-700">⭐ Rating: {game.rating ? game.rating.toFixed(2) : "N/A"}</p>
 
-                    {/* Genres */}
-                    {game.genres && game.genres.length > 0 && (
-                      <p className="text-sm text-gray-600">Genres: {game.genres.map(genre => genre.name).join(", ")}</p>
-                    )}
+                                {/* Genres */}
+                                {game.genres && game.genres.length > 0 && (
+                                  <p className="text-sm text-gray-600">Genres: {game.genres.map(genre => genre.name).join(", ")}</p>
+                                )}
 
-                    {/* Released Date */}
-                    {game.released && (
-                      <p className="text-sm text-gray-500 mt-2">
-                        Released {new Date(game.released).toLocaleDateString('en-GB', {
-                          day: '2-digit', month: 'short', year: 'numeric'
-                        })}
-                      </p>
-                    )}
+                                {/* Released Date */}
+                                {game.released && (
+                                  <p className="text-sm text-gray-500 mt-2">
+                                    Released {new Date(game.released).toLocaleDateString('en-GB', {
+                                      day: '2-digit', month: 'short', year: 'numeric'
+                                    })}
+                                  </p>
+                                )}
 
-                    {/* Description */}
-                    {game.description && (
-                      <p className="text-sm text-gray-600 mt-2">
-                        {game.description.length > 300 ? game.description.slice(0, 300) + "..." : game.description}
-                      </p>
+                                {/* Description */}
+                                {game.description && (
+                                  <p className="text-sm text-gray-600 mt-2">
+                                    {game.description.length > 300 ? game.description.slice(0, 300) + "..." : game.description}
+                                  </p>
+                                )}
+                              </div>
+                            </div>
+                          </Link>
+                        ))
+                      ) : (
+                        <p className="text-center text-lg text-gray-600">No games found</p>
+                      )}
+                    </div>
+
+
+
+                    {hasMore && (
+                      <div className="flex justify-center mt-6">
+                        <button
+                          onClick={() => setPage((prevPage) => prevPage + 1)}
+                          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+                        >
+                          Load More
+                        </button>
+                      </div>
                     )}
                   </div>
                 </div>
-              </Link>
-            ))
-          ) : (
-            <p className="text-center text-lg text-gray-600">No games found</p>
-          )}
-        </div>
-
-
-
-        {hasMore && (
-          <div className="flex justify-center mt-6">
-            <button
-              onClick={() => setPage((prevPage) => prevPage + 1)}
-              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-            >
-              Load More
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  );
+                );
 }
