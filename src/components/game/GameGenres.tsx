@@ -65,8 +65,8 @@ export default function PopularGames() {
                 slidesPerView={1} // Always show 1 slide per view
                 spaceBetween={20}
                 loop={true}
-                autoplay={{ delay: 3000, disableOnInteraction: false }}
-                pagination={{ clickable: true }}
+                // autoplay={{ delay: 10000, disableOnInteraction: false }}
+                // pagination={{ clickable: true }}
                 navigation={true}
                 breakpoints={{
                   375: { slidesPerView: 1, spaceBetween: 10 },  // สำหรับหน้าจอ 375px (iPhone SE)

@@ -43,8 +43,8 @@ export default function PopularGames() {
           slidesPerView={1}
           spaceBetween={20}
           loop={true}
-          autoplay={{ delay: 3000, disableOnInteraction: false }}
-          pagination={{ clickable: true }}
+          // autoplay={{ delay: 10000, disableOnInteraction: false }}
+          // pagination={{ clickable: true }}
           navigation={true}
           breakpoints={{
             375: { slidesPerView: 1, spaceBetween: 10 },
@@ -56,25 +56,32 @@ export default function PopularGames() {
         >
           {genres.map((genre) => (
             <SwiperSlide key={genre.id} className="p-2">
-              <Link href={`/genres/${genre.slug}`}>
-                <div className="relative rounded-lg overflow-hidden aspect-square cursor-pointer transition-transform duration-300 hover:scale-105">
-                  <div
-                    className="absolute inset-0 bg-cover bg-center scale-110 transition-transform duration-300 hover:scale-100"
-                    style={{
-                      backgroundImage: `url(${genre.screenshots?.[0]?.image || "/default-image.jpg"})`,
-                    }}
-                  ></div>
+  <Link href={`/genres/${genre.slug}`}>
+    <div className="relative rounded-lg overflow-hidden aspect-square cursor-pointer transition-transform duration-300 hover:scale-105">
+      {/* พื้นหลังของภาพ */}
+      <div
+        className="absolute inset-0 bg-cover bg-center scale-110 transition-transform duration-300 hover:scale-100"
+        style={{
+          backgroundImage: `url(${genre.screenshots?.[0]?.image || "/default-image.jpg"})`,
+        }}
+      ></div>
 
-                  <div className="absolute inset-0 bg-blue-900 bg-opacity-70 transition-opacity duration-300 hover:bg-opacity-50"></div>
+      {/* เอฟเฟกต์สีเทาเมื่อ hover */}
+      <div className="absolute inset-0 bg-gray-900 opacity-0 transition-opacity duration-300 hover:opacity-50 z-10"></div>
 
-                  <div className="relative flex items-center justify-center h-full">
-                    <span className="px-4 py-2 text-lg font-bold text-black bg-white bg-opacity-80 rounded-lg transition-all duration-300 hover:bg-opacity-100 hover:text-blue-900">
-                      {genre.name}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            </SwiperSlide>
+      {/* ข้อความ Genre */}
+      <div className="relative flex items-center justify-center h-full ">
+        <span className="px-4 py-2 text-lg font-bold text-black bg-white bg-opacity-80 rounded-lg transition-all duration-300 hover:bg-opacity-100 hover:text-blue-900">
+          {genre.name}
+        </span>
+      </div>
+    </div>
+  </Link>
+</SwiperSlide>
+
+          
+
+
           ))}
         </Swiper>
       ) : (

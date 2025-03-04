@@ -29,9 +29,9 @@ export default function TopGenresGame({ games }: { games: any[] }) {
               spaceBetween={20}
               loop={true}
               centeredSlides={true}
-              pagination={{ clickable: true }}
+              // pagination={{ clickable: true }}
               navigation={true}
-              autoplay={{ delay: 10000, disableOnInteraction: false }}
+              // autoplay={{ delay: 10000, disableOnInteraction: false }}
               onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
               className="pb-6"
             >
@@ -75,7 +75,7 @@ export default function TopGenresGame({ games }: { games: any[] }) {
                 ?.filter(tag => tag.language === "eng")
                 ?.slice(0, 3)
                 .map((tag, index) => (
-                  <span key={index} className="bg-blue-600 text-black text-xs px-2 py-1 rounded-full">
+                  <span key={index} className="bg-gray-600 text-white text-xs px-2 py-1 rounded-full">
                     {tag.name}
                   </span>
                 ))}

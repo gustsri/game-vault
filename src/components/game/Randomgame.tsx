@@ -47,7 +47,7 @@ export default function RandomGames() {
                 spaceBetween={20}
                 loop={true}
                 centeredSlides={true}
-                pagination={{ clickable: true }}
+                // pagination={{ clickable: true }}
                 navigation={true}
                 autoplay={{ delay: 10000, disableOnInteraction: false }}
                 onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
@@ -90,7 +90,7 @@ export default function RandomGames() {
               </p>
               <div className="flex flex-wrap gap-2 mt-3">
                 {activeGame?.tags?.slice(0, 3).map((tag, index) => (
-                  <span key={index} className="bg-blue-600 text-black text-xs px-2 py-1 rounded-full">
+                  <span key={index} className="bg-gray-600 text-white text-xs px-2 py-1 rounded-full">
                     {tag.name}
                   </span>
                 ))}
