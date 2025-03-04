@@ -19,21 +19,26 @@ export default function RandomGames() {
   useEffect(() => {
     const loadRandomGames = async () => {
       setLoading(true);
-      const gameData = await fetchRandomGames(5);
-      setGames(gameData);
-      setLoading(false);
+      try {
+        const gameData = await fetchRandomGames(5);  // ดึงข้อมูล 5 เกมจาก API
+        setGames(gameData);
+      } catch (error) {
+        console.error("Failed to fetch games:", error);
+      } finally {
+        setLoading(false);
+      }
     };
     loadRandomGames();
-  }, []);
-  console.log(games)
+  }, []);  // ใช้ [] เพื่อให้โหลดข้อมูลเพียงครั้งเดียวเมื่อ component mount
+
   return (
     <div className="container mx-auto p-6">
       <h1 className="text-4xl font-bold text-center mb-6 text-black">🎮 Random Games 🎮</h1>
 
       {loading ? (
-        <p className="text-center text-white text-lg">Loading...</p>
+        <p className="text-center text-black text-lg">Loading...</p>
       ) : games.length > 0 ? (
-        <div className="bg-gray-900 text-white p-6 rounded-lg shadow-lg">
+        <div className="bg-gray-200 text-black p-6 rounded-lg shadow-lg">
           <div className="flex flex-col md:flex-row gap-8">
             <div className="w-full md:w-2/3 relative">
               <Swiper
@@ -85,7 +90,7 @@ export default function RandomGames() {
               </p>
               <div className="flex flex-wrap gap-2 mt-3">
                 {activeGame?.tags?.slice(0, 3).map((tag, index) => (
-                  <span key={index} className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                  <span key={index} className="bg-blue-600 text-black text-xs px-2 py-1 rounded-full">
                     {tag.name}
                   </span>
                 ))}

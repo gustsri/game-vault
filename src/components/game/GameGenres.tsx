@@ -62,16 +62,17 @@ export default function PopularGames() {
             {gamesByGenre[key] && gamesByGenre[key].length > 0 ? (
               <Swiper
                 modules={[Autoplay, Pagination, Navigation]}
-                slidesPerView={3}
-                spaceBetween={30}
+                slidesPerView={1} // Always show 1 slide per view
+                spaceBetween={20}
                 loop={true}
                 autoplay={{ delay: 3000, disableOnInteraction: false }}
                 pagination={{ clickable: true }}
                 navigation={true}
                 breakpoints={{
-                  640: { slidesPerView: 1 },
-                  768: { slidesPerView: 2 },
-                  1024: { slidesPerView: 3 },
+                  375: { slidesPerView: 1, spaceBetween: 10 },  // สำหรับหน้าจอ 375px (iPhone SE)
+                  640: { slidesPerView: 2, spaceBetween: 10 },  // สำหรับหน้าจอ 640px ขึ้นไป
+                  768: { slidesPerView: 3, spaceBetween: 15 },  // สำหรับหน้าจอ 768px ขึ้นไป
+                  1024: { slidesPerView: 4, spaceBetween: 20 }, // สำหรับหน้าจอ 1024px ขึ้นไป
                 }}
                 className="rounded-lg overflow-hidden"
               >
