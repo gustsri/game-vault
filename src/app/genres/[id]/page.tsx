@@ -181,7 +181,7 @@ export default function Gamesgenre() {
           />
         </div>
 
-        <div>
+        <div className="max-w-screen-lg mx-auto">
   {filteredGames.length > 0 ? (
     filteredGames.map((game) => (
       <Link key={game.id} href={`/game/${game.id}`} passHref>

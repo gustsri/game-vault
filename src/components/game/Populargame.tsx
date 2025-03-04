@@ -39,16 +39,16 @@ export default function PopularGames() {
       ) : games.length > 0 ? (
         <Swiper
           modules={[Autoplay, Pagination, Navigation]}
-          slidesPerView={3}
-          spaceBetween={30}
+          slidesPerView={1}
+          spaceBetween={20}
           loop={true}
           autoplay={{ delay: 3000, disableOnInteraction: false }}
           pagination={{ clickable: true }}
           navigation={true}
           breakpoints={{
-            640: { slidesPerView: 1 },
-            768: { slidesPerView: 2 },
-            1024: { slidesPerView: 3 },
+            640: { slidesPerView: 1, spaceBetween: 20 }, // Mobile view: 1 slide per view
+            768: { slidesPerView: 2, spaceBetween: 20 }, // Tablet view: 2 slides per view
+            1024: { slidesPerView: 3, spaceBetween: 30 }, // Desktop view: 3 slides per view
           }}
           className="rounded-lg overflow-hidden"
         >
@@ -59,7 +59,7 @@ export default function PopularGames() {
                   <img
                     src={game.background_image || "/default-image.jpg"}
                     alt={game.name}
-                    className="w-full h-64 object-cover"
+                    className="w-full h-64 object-cover rounded-t-lg"
                   />
                   <div className="p-4">
                     <h3 className="text-2xl font-bold text-gray-900 mb-2">{game.name}</h3>

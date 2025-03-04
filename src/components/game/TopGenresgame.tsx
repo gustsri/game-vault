@@ -14,12 +14,13 @@ export default function TopGenresGame({ games }: { games: any[] }) {
   const truncatedDescription = activeGame?.description?.slice(0, 200) || "";
 
   if (games.length === 0) {
-    return <p className="text-center text-white text-lg">No games found</p>;
+    return <p className="text-center text-black text-lg">No games found</p>;
   }
-  console.log(games)
+  console.log(games);
+
   return (
     <div className="container mx-auto p-6">
-      <div className="bg-gray-900 text-white p-6 rounded-lg shadow-lg">
+      <div className="bg-gray-200 text-black p-6 rounded-lg shadow-lg">
         <div className="flex flex-col md:flex-row gap-8">
           <div className="w-full md:w-2/3 relative">
             <Swiper
@@ -71,10 +72,10 @@ export default function TopGenresGame({ games }: { games: any[] }) {
             </p>
             <div className="flex flex-wrap gap-2 mt-3">
               {activeGame?.tags
-                ?.filter(tag => tag.language === "eng") // กรองเฉพาะแท็กที่เป็นภาษาอังกฤษ
+                ?.filter(tag => tag.language === "eng")
                 ?.slice(0, 3)
                 .map((tag, index) => (
-                  <span key={index} className="bg-blue-600 text-white text-xs px-2 py-1 rounded-full">
+                  <span key={index} className="bg-blue-600 text-black text-xs px-2 py-1 rounded-full">
                     {tag.name}
                   </span>
                 ))}
