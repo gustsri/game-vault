@@ -56,7 +56,7 @@ export default function PopularGames() {
         >
           {genres.map((genre) => (
             <SwiperSlide key={genre.id} className="p-2">
-              <Link href={`/genres/${genre.id}`}>
+              <Link href={`/genres/${genre.slug}`}>
                 <div className="relative rounded-lg overflow-hidden aspect-square cursor-pointer transition-transform duration-300 hover:scale-105">
                   <div
                     className="absolute inset-0 bg-cover bg-center scale-110 transition-transform duration-300 hover:scale-100"
