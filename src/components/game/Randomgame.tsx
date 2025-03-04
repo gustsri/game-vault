@@ -19,13 +19,18 @@ export default function RandomGames() {
   useEffect(() => {
     const loadRandomGames = async () => {
       setLoading(true);
-      const gameData = await fetchRandomGames(5);
-      setGames(gameData);
-      setLoading(false);
+      try {
+        const gameData = await fetchRandomGames(5);  // ดึงข้อมูล 5 เกมจาก API
+        setGames(gameData);
+      } catch (error) {
+        console.error("Failed to fetch games:", error);
+      } finally {
+        setLoading(false);
+      }
     };
     loadRandomGames();
-  }, []);
-  console.log(games)
+  }, []);  // ใช้ [] เพื่อให้โหลดข้อมูลเพียงครั้งเดียวเมื่อ component mount
+
   return (
     <div className="container mx-auto p-6">
       <h1 className="text-4xl font-bold text-center mb-6 text-black">🎮 Random Games 🎮</h1>
