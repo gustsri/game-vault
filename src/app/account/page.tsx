@@ -299,7 +299,7 @@ export default function AccountPage() {
                 <button
                   type="button" // ✅ Change type to "button" to prevent form submission
                   onClick={isEditing ? handleUpdate : handleEditClick} // ✅ Call handleUpdate if editing, else handleEditClick
-                  className="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-500 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                  className="text-white bg-gray-800 hover:bg-gray-700 font-medium rounded-lg text-sm px-4 py-2"
                 >
                   {isEditing ? "Update Account" : "Edit Account"} {/* ✅ Conditional button text */}
                 </button>

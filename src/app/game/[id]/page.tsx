@@ -25,13 +25,20 @@ export default function GameDetailPage() {
   const { data: session } = useSession();
   const [isFavorite, setIsFavorite] = useState(false);
 
+  const [isLoading, setIsLoading] = useState(true); // ✅ เพิ่ม isLoading state, เริ่มต้น true
+
   const fetchData = useCallback(async () => {
     if (!id) return;
     try {
       const gameResponse = await fetchGameDetails(id);
       setGame(gameResponse);
+      setTimeout(() => {
+        setIsLoading(false); 
+      }, 1500); 
+
     } catch (error) {
       console.error("Error fetching game details:", error);
+      setIsLoading(false); // ✅ Set isLoading เป็น false หลัง error
     }
   }, [id]);
 
@@ -89,10 +96,12 @@ export default function GameDetailPage() {
     fetchFavoriteStatus();
   }, [fetchData, session, id]);
 
+  if (isLoading) { // ✅ เพิ่มเงื่อนไข isLoading
+    return <LoadingAnimation />; // 📌 Use LoadingAnimation component
+  }
 
   if (!game) {
-
-    return <LoadingAnimation />; // 📌 Use LoadingAnimation component
+    return <p className="text-center text-gray-500">Error: Game details not found.</p>; // ✅ เปลี่ยน Error 
   }
 
   const pcPlatform = game?.platforms?.find((p) => p.platform.id === 4);

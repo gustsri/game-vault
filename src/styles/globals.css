@@ -76,8 +76,17 @@
   .delay-\[0\.7s\] {
     animation-delay: 0.7s;
   }
+  .delay-\[0\.8s\] {
+    animation-delay: 0.8s;
+  }
+  .delay-\[0\.9s\] {
+    animation-delay: 0.9s;
+    }
+  .delay-\[1s\] { /* ✅ แก้ไข delay-[0.10s] เป็น delay-[1s] */
+    animation-delay: 1s;
+  }
   .radial-gradient-bg { /* ✅ Custom Tailwind class for gradient */
-    background-image: radial-gradient( circle farthest-corner at 10% 20%,  rgb(255, 255, 255) 0.1%, rgb(238, 238, 238) 94.2% );
+    background-image: radial-gradient( circle farthest-corner at 10% 20%,  rgb(255, 255, 255) 0.1%, rgb(255, 255, 255) 94.2% ); /* ✅ (Optional) Gradient สีฟ้าเขียวเดิม */
     background-size: 100%;
   }
 }

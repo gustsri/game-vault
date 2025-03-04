@@ -134,7 +134,7 @@ const ProfilePage = () => {
                 Favorite Games
               </h3>
               <p className="mt-1 text-sm text-gray-500">
-                Games that this user has marked as favorites.
+                Games that {profile.name} has marked as favorites.
               </p>
             </div>
             <div className="border-t border-gray-200 px-4 py-5 sm:px-6">
@@ -150,7 +150,7 @@ const ProfilePage = () => {
                           onError={(e: any) => { e.target.src = "/images/fallback-game-image.png"; }}
                         />
                       </div>
-                      <Link href={`/game/${favGame.externalGameId}`} className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 hover:bg-opacity-70 transition-opacity duration-200 rounded-lg">
+                      <Link href={`/game/${favGame.externalGameId}`} className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-0 hover:bg-opacity-60 transition-opacity duration-600 rounded-lg">
                         <h4 className="text-white font-semibold text-lg text-center px-4">{favGame.gameName}</h4>
                       </Link>
                     </li>
