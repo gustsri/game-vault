@@ -6,6 +6,7 @@ import Navbar from "@/components/Navbar/Navbar";
 import Link from 'next/link';
 import Image from 'next/image';
 import { FaFacebook, FaTwitter, FaLink } from 'react-icons/fa'; // ✅ Import React Icons for social links
+import LoadingAnimation from '@/components/LoadingAnimation'; // 📌 Import LoadingAnimation 
 
 interface UserProfile {
   id: string;
@@ -57,7 +58,7 @@ const ProfilePage = () => {
   }, [userId]);
 
   if (loading) {
-    return <div className="text-center py-8">Loading profile...</div>;
+    return <LoadingAnimation />; // 📌 Use LoadingAnimation component
   }
 
   if (error) {

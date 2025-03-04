@@ -13,7 +13,8 @@ import { enUS } from 'date-fns/locale';
 import { useSession } from "next-auth/react";
 // ✅ Import React Icons
 import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai';
-import Loading from "../loading";
+import LoadingAnimation from '@/components/LoadingAnimation'; // 📌 Import LoadingAnimation 
+
 
 export default function GameDetailPage() {
   const [game, setGame] = useState<any>(null); // 📌 Define type for game state
@@ -90,8 +91,8 @@ export default function GameDetailPage() {
 
 
   if (!game) {
-    // return <p className="text-center text-gray-500">Loading game details...</p>;
-    return Loading();
+
+    return <LoadingAnimation />; // 📌 Use LoadingAnimation component
   }
 
   const pcPlatform = game?.platforms?.find((p) => p.platform.id === 4);

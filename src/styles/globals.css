@@ -6,157 +6,78 @@
   --background: #ffffff;
   --foreground: #171717;
 }
-
-/* @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #ffffff;
-    --foreground: #000000;
+/* Loading Css */
+@keyframes movingLine {
+  0% {
+    opacity: 0;
+    width: 0;
   }
-} */
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  33.3%, 66% {
+    opacity: 0.8;
+    width: 100%;
+  }
+
+  85% {
+    width: 0;
+    left: initial;
+    right: 0;
+    opacity: 1;
+  }
+
+  100% {
+   opacity: 0;
+   width: 0;
+  }
 }
 
-/* styles/global.css หรือ .module.css */
-.search-bar {
-  width: 100%;
-  padding: 8px;
-  margin-bottom: 16px;
-  font-size: 16px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
+@keyframes moveLetters {
+  0% {
+    transform: translateX(-15vw);
+    opacity: 0;
+  }
+
+  33.3%, 66% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(15vw);
+    opacity: 0;
+  }
 }
 
-
-.game-item {
-  text-align: center;
+@layer utilities {
+  .animate-moving-line {
+    animation: movingLine 2.4s infinite ease-in-out;
+  }
+  .animate-move-letters {
+    animation: moveLetters 2.4s infinite ease-in-out;
+  }
+  .delay-\[0\.1s\] {
+    animation-delay: 0.1s;
+  }
+  .delay-\[0\.2s\] {
+    animation-delay: 0.2s;
+  }
+  .delay-\[0\.3s\] {
+    animation-delay: 0.3s;
+  }
+  .delay-\[0\.4s\] {
+    animation-delay: 0.4s;
+  }
+  .delay-\[0\.5s\] {
+    animation-delay: 0.5s;
+  }
+  .delay-\[0\.6s\] {
+    animation-delay: 0.6s;
+  }
+  .delay-\[0\.7s\] {
+    animation-delay: 0.7s;
+  }
+  .radial-gradient-bg { /* ✅ Custom Tailwind class for gradient */
+    background-image: radial-gradient( circle farthest-corner at 10% 20%,  rgb(255, 255, 255) 0.1%, rgb(238, 238, 238) 94.2% );
+    background-size: 100%;
+  }
 }
-
-.game-image {
-  width: 100%;
-  height: auto;
-  border-radius: 8px;
-  object-fit: cover;
-}
-
-.game-item h3 {
-  font-size: 18px;
-  margin-top: 8px;
-}
-
-.load-more {
-  padding: 10px 20px;
-  background-color: #0070f3;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  margin-top: 20px;
-}
-
-.load-more:hover {
-  background-color: #005bb5;
-}
-
-.load-more-trigger {
-  height: 1px;
-  /* พื้นที่ที่เล็กพอสำหรับ observer */
-}
-
-/* styles/global.css หรือ .module.css */
-.genre-select {
-  padding: 8px;
-  margin-left: 10px;
-  font-size: 16px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-}
-
-.search-bar {
-  width: 100%;
-  padding: 8px;
-  margin-bottom: 16px;
-  font-size: 16px;
-  border-radius: 4px;
-  border: 1px solid #ccc;
-}
-
-
-
-
-/* Game List */
-.search-container {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.search-bar {
-  flex: 1;
-  padding: 8px;
-  font-size: 16px;
-}
-
-.genre-select {
-  padding: 8px;
-  font-size: 16px;
-}
-
-.game-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 20px;
-}
-
-.game-item {
-  text-align: center;
-  cursor: pointer;
-}
-
-.game-item img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-}
-
-.load-more-btn {
-  display: block;
-  margin: 20px auto;
-  padding: 10px 20px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-/* Game Detail */
-.game-detail {
-  display: grid;
-  /* ปรับขนาดให้เป็น 250px */
-  gap: 20px;
-  width: 100%;
-  /* ให้กริดขยายเต็มพื้นที่ */
-}
-
-.game-header {
-  text-align: center;
-}
-
-.game-banner {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 20px;
-}
-
-.game-info h2 {
-  margin-top: 20px;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-top: 10px;
-}
-
