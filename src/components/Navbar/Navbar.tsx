@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import { useRouter } from "next/navigation";
-// import { fetchGenres } from "@/utils/api/index";
+import { fetchGenres } from "@/utils/api/index";
 import { useEffect, useState } from "react";
 
 import logoImage from '../../../public/game-vault-logo.png';
@@ -178,7 +178,7 @@ export default function Navbar() {
 
           {/* Genres Dropdown for Mobile */}
           
-          {/* <div className="relative flex justify-start md:block">
+          <div className="relative flex justify-start md:block">
   <button
     onClick={handleGenreClick}
     className="text-white hover:text-gray-300 cursor-pointer transition duration-200"
@@ -214,7 +214,7 @@ export default function Navbar() {
       </div>
     </div>
   )}
-</div> */}
+</div>
 
           {/* User Session Links for Mobile */}
           {session && (

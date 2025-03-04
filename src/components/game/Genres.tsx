@@ -7,6 +7,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+import Link from "next/link";
 
 export default function PopularGames() {
   const [genres, setGenres] = useState<any[]>([]);
@@ -38,43 +39,41 @@ export default function PopularGames() {
         <p className="text-center text-lg text-gray-400">Loading...</p>
       ) : genres.length > 0 ? (
         <Swiper
-              modules={[Autoplay, Pagination, Navigation]}
-              slidesPerView={1} // เริ่มต้นแสดง 1 อัน
-              spaceBetween={20}
-              loop={true}
-              autoplay={{ delay: 3000, disableOnInteraction: false }}
-              pagination={{ clickable: true }}
-              navigation={true}
-              breakpoints={{
-                375: { slidesPerView: 1, spaceBetween: 10 },  // สำหรับหน้าจอ 375px (iPhone SE)
-                640: { slidesPerView: 2, spaceBetween: 10 },  // สำหรับหน้าจอ 640px ขึ้นไป
-                768: { slidesPerView: 3, spaceBetween: 15 },  // สำหรับหน้าจอ 768px ขึ้นไป
-                1024: { slidesPerView: 4, spaceBetween: 20 }, // สำหรับหน้าจอ 1024px ขึ้นไป
-              }}
-              className="rounded-lg overflow-hidden"
-            >
-
+          modules={[Autoplay, Pagination, Navigation]}
+          slidesPerView={1}
+          spaceBetween={20}
+          loop={true}
+          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          pagination={{ clickable: true }}
+          navigation={true}
+          breakpoints={{
+            375: { slidesPerView: 1, spaceBetween: 10 },
+            640: { slidesPerView: 2, spaceBetween: 10 },
+            768: { slidesPerView: 3, spaceBetween: 15 },
+            1024: { slidesPerView: 4, spaceBetween: 20 },
+          }}
+          className="rounded-lg overflow-hidden"
+        >
           {genres.map((genre) => (
             <SwiperSlide key={genre.id} className="p-2">
-              <div className="relative rounded-lg overflow-hidden aspect-square">
-                {/* Background Image */}
-                <div
-                  className="absolute inset-0 bg-cover bg-center scale-110"
-                  style={{
-                    backgroundImage: `url(${genre.screenshots?.[0]?.image || "/default-image.jpg"})`,
-                  }}
-                ></div>
+              <Link href={`/genres/${genre.id}`}>
+                <div className="relative rounded-lg overflow-hidden aspect-square cursor-pointer transition-transform duration-300 hover:scale-105">
+                  <div
+                    className="absolute inset-0 bg-cover bg-center scale-110 transition-transform duration-300 hover:scale-100"
+                    style={{
+                      backgroundImage: `url(${genre.screenshots?.[0]?.image || "/default-image.jpg"})`,
+                    }}
+                  ></div>
 
-                {/* Overlay */}
-                <div className="absolute inset-0 bg-blue-900 bg-opacity-70"></div>
+                  <div className="absolute inset-0 bg-blue-900 bg-opacity-70 transition-opacity duration-300 hover:bg-opacity-50"></div>
 
-                {/* Genre Name */}
-                <div className="relative flex items-center justify-center h-full">
-                  <span className="px-4 py-2 text-lg font-bold text-black bg-white bg-opacity-80 rounded-lg">
-                    {genre.name}
-                  </span>
+                  <div className="relative flex items-center justify-center h-full">
+                    <span className="px-4 py-2 text-lg font-bold text-black bg-white bg-opacity-80 rounded-lg transition-all duration-300 hover:bg-opacity-100 hover:text-blue-900">
+                      {genre.name}
+                    </span>
+                  </div>
                 </div>
-              </div>
+              </Link>
             </SwiperSlide>
           ))}
         </Swiper>
