@@ -69,11 +69,7 @@ export default function SignUp() {
               className="object-cover opacity-80"
             />
           </motion.div>
-          <div className="absolute top-8 left-8">
-            <Link href="/" className="block">
-              <Image src="/game-vault-logo-white.png" alt="Logo" width={64} height={32} />
-            </Link>
-          </div>
+          
           <div className="absolute top-8 right-8">
             <Link href="/" className="text-sm font-medium text-gray-300 hover:text-white">
               ← Back to website
