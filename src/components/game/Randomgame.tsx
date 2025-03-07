@@ -33,7 +33,7 @@ export default function RandomGames() {
 
   return (
     <div className="container mx-auto p-6">
-      <h1 className="text-xl font-bold text-left mb-4 text-black">Random Games</h1>
+      <h1 className="text-2xl font-bold text-left mb-6 text-gray-900">Random Games</h1>
       {loading ? (
         <p className="text-center text-black text-lg">Loading...</p>
       ) : games.length > 0 ? (

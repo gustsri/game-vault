@@ -90,11 +90,12 @@ export default function PopularGames() {
                           />
                           <div className="p-4 flex flex-col flex-grow">
                             <h3 className="text-lg font-bold text-gray-900 mb-1">{game.name}</h3>
-                            <p className="text-sm text-gray-700 mb-2">
-                              Rating : {game.rating ? game.rating.toFixed(1) : "N/A"} / 5
-                            </p>
+                            <div className="flex items-center mb-2">
+                              <span className="font-semibold text-gray-500">Rating : </span>
+                              <span className="text-yellow-500 font-bold">{game.rating || "No rating"}</span>
+                            </div>
                             <p className="text-xs text-gray-500 flex-grow">
-                              <span className="font-semibold">Platforms :</span>{" "}
+                              <span className="font-semibold">Platforms : </span>{" "}
                               {game.platforms?.map((p: any) => p.platform.name).join(", ") || "Unknown"}
                             </p>
                           </div>
