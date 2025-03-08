@@ -12,8 +12,9 @@ import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { useSession } from "next-auth/react";
 // ✅ Import React Icons
-import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai';
+import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai'; // ✅ Import Star Icons
 import LoadingAnimation from '@/components/LoadingAnimation'; // 📌 Import LoadingAnimation 
+import RatingStars from "@/components/game/RatingStars";
 
 
 export default function GameDetailPage() {
@@ -33,8 +34,8 @@ export default function GameDetailPage() {
       const gameResponse = await fetchGameDetails(id);
       setGame(gameResponse);
       setTimeout(() => {
-        setIsLoading(false); 
-      }, 1500); 
+        setIsLoading(false);
+      }, 1500);
 
     } catch (error) {
       console.error("Error fetching game details:", error);
@@ -124,16 +125,29 @@ export default function GameDetailPage() {
           <div className="md:col-span-2">
             <div className="flex md:block justify-between items-center mb-4 md:mb-0"> {/* Stack on small screens */}
               <img src={game.background_image} alt={game.name} className="w-full h-48 object-cover rounded-lg shadow-lg mb-4 md:mb-6" />
-              <button onClick={handleFavoriteToggle} aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}>
-                {isFavorite ? <AiFillHeart className="h-6 w-6 text-red-500 fill-current" /> : <AiOutlineHeart className="h-6 w-6 text-gray-500" />}
-              </button>
+
             </div>
-            <h2 className="text-3xl md:text-4xl font-extrabold my-4 md:my-6">{game.name}</h2>
+            <h2 className="text-3xl md:text-4xl font-extrabold my-4 md:my-6 flex items-center gap-2">
+              {game.name}
+              <button
+                onClick={handleFavoriteToggle}
+                aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+                className="p-2 rounded-full hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-red-500"
+              >
+                {isFavorite ? (
+                  <AiFillHeart className="h-6 w-6 text-red-500 fill-current" />
+                ) : (
+                  <AiOutlineHeart className="h-6 w-6 text-gray-500 hover:text-red-300 transition-colors duration-200" />
+                )}
+              </button>
+            </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4"> {/* Stack genres and platforms on small */}
               <div>
                 <h3 className="text-lg font-bold"> Ratings</h3>
-                <p>Rating: {game.rating ?? "N/A"}</p>
+                <div className="flex items-center space-x-1"> {/* ✅ Container สำหรับดาวและข้อความ */}
+                <RatingStars rating={game.rating} showRatingText />
+                </div>
 
                 <h3 className="text-lg font-bold mt-4"> Released</h3>
                 <p>{format(new Date(game.released), 'dd MMM yyyy', { locale: enUS })}</p>

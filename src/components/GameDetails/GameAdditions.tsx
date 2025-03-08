@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { fetchGameAdditions } from "@/utils/api/Additions"; // ✅ นำเข้า API ดึงข้อมูล DLC & Editions
+import { useEffect, useState } from "react";
+import { fetchGameAdditions } from "@/utils/api/Additions";
 import { useParams } from "next/navigation";
-import Link from "next/link"; // ใช้ Link ของ Next.js
+import Link from "next/link";
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 
@@ -38,7 +38,7 @@ export default function GameAdditions() {
       {additions.length === 0 ? (
         <p>No DLC or special editions available.</p>
       ) : (
-        <div className="grid grid-cols-3 gap-4 mt-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4"> {/* ✅ Responsive grid-cols */}
           {additions.map((addition) => (
             <div key={addition.id} className="bg-gray-100 p-4 rounded-lg shadow-md">
               <img src={addition.background_image} alt={addition.name} className="w-full h-32 object-cover rounded-md" />
