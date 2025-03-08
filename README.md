@@ -51,6 +51,20 @@ npm run dev
 #### `GET /games/`
 ดึงข้อมูลเกมทั้งหมด
 
+**Parameters**  
+| Parameter | Type   | Required | Description |
+| --------- | ------ | -------- | ----------- |
+| id        | string | ✅        | รหัสเกม      |
+
+**Response**  
+| Field            | Type   | Description    |
+| ---------------- | ------ | -------------- |
+| name             | string | ชื่อ เกม        |
+| background_image | string | รูปภาพของ DLC   |
+
+
+---
+
 ### Fetch Game Additions
 #### `GET /games/{id}/additions`
 ดึงข้อมูล DLC ของเกมที่ระบุ  
@@ -80,6 +94,8 @@ npm run dev
 | ----- | ------ | --------------- |
 | id    | number | รหัสของหมวดหมู่เกม |
 | name  | string | ชื่อของหมวดหมู่เกม  |
+| description_raw  | string | คำอธิบายของเกม          |
+| screenshots  | string | รูปภาพภายในเกม  |
 
 ---
 
@@ -118,6 +134,7 @@ npm run dev
 | ---------------- | ------ | -------------- |
 | id               | string | รหัสของเกมที่สุ่มได้ |
 | background_image | string | รูปภาพของเกม    |
+| screenshots      | string | รูปภาพภายในเกม  |
 | description_raw  | string | คำอธิบายของเกม   |
 | tags.name        | array  | คำอธิบายแนวเกม   |
 
@@ -356,5 +373,3 @@ npm run dev
 | Field      | Type    | Description                 |
 | ---------- | ------- | --------------------------- |
 | isFavorite | Boolean | สถานะการชอบเกม (true/false) |
-
-
