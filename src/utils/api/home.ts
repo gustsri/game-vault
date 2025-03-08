@@ -13,6 +13,8 @@ export const fetchRandomGames = async (count = 6) => {
       if (!response.ok) continue; // ข้ามถ้าดึงข้อมูลไม่สำเร็จ
 
       const data = await response.json();
+      
+
       if (!data) continue;
 
       // ดึงข้อมูล screenshots
