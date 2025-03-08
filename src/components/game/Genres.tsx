@@ -30,8 +30,8 @@ export default function PopularGames() {
   }, []);
 
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="text-lg font-semibold text-left mb-3 text-gray-900">
+    <div className="container mx-auto p-6">
+      <h1 className="text-2xl font-bold text-left mb-6 text-gray-900">
         Popular Genres
       </h1>
 

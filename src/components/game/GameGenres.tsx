@@ -8,6 +8,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+import RatingStars from "@/components/game/RatingStars";
 
 const GENRES = [
   { key: "action", label: "Action" },
@@ -91,8 +92,7 @@ export default function PopularGames() {
                           <div className="p-4 flex flex-col flex-grow">
                             <h3 className="text-lg font-bold text-gray-900 mb-1">{game.name}</h3>
                             <div className="flex items-center mb-2">
-                              <span className="font-semibold text-gray-500">Rating : </span>
-                              <span className="text-yellow-500 font-bold">{game.rating || "No rating"}</span>
+                            <RatingStars rating={game.rating} showRatingText />
                             </div>
                             <p className="text-xs text-gray-500 flex-grow">
                               <span className="font-semibold">Platforms : </span>{" "}

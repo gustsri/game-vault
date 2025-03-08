@@ -8,6 +8,7 @@ import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
+import RatingStars from "@/components/game/RatingStars";
 
 export default function PopularGames() {
   const [games, setGames] = useState<any[]>([]);
@@ -63,8 +64,7 @@ export default function PopularGames() {
                     <div>
                       <h3 className="text-xl font-bold text-gray-900 mb-2 truncate">{game.name}</h3>
                       <div className="flex items-center mb-2">
-                              <span className="font-semibold text-gray-500">Rating : </span>
-                              <span className="text-yellow-500 font-bold">{game.rating || "No rating"}</span>
+                                <RatingStars rating={game.rating} showRatingText />
                             </div>
                       <div className="text-sm text-gray-600">
                         <span className="font-semibold">Platforms : </span> {game.platforms?.map((p: any) => p.platform.name).join(", ") || "Unknown"}
