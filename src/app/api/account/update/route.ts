@@ -11,12 +11,7 @@ export async function POST(req: NextRequest) {
     return new NextResponse("Unauthorized", { status: 401 });
   }
 
-  const userEmail = session.user.email;
-  if (!userEmail) {
-    return new NextResponse("Unauthorized", { status: 401 });
-  }
-  const user = await prisma.user.findUnique({ where: { email: userEmail } });
-  const userId = user?.id;
+  const userId = session.user.id;
   const { name, username, email, password, profileImage, bio, socialLinks, favoriteGames } = await req.json(); // ✅ รับ fields ใหม่
 
   try {
