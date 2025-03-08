@@ -8,9 +8,6 @@
 - [API Usage](#api-usage)
   - [External API](#external-api)
   - [Internal API](#internal-api)
-- [Contributing](#contributing)
-- [License](#license)
-
 ---
 
 ## Installation
@@ -49,6 +46,10 @@ npm run dev
 
 ## API Reference
 ## External API
+
+### fetchGames Fetch Fetch 
+#### `GET /games/`
+ดึงข้อมูลเกมทั้งหมด
 
 ### Fetch Game Additions
 #### `GET /games/{id}/additions`
@@ -101,6 +102,62 @@ npm run dev
 | description_raw  | string | คำอธิบายของเกม          |
 | tags             | array  | รายการแท็กของเกม       |
 | reddit_url       | string | ลิงก์ไปยัง Reddit ของเกม |
+
+---
+### Fetch Random Games
+#### `GET /games/{id}`
+สุ่มเลขเพื่อดึงข้อมูลของเกมนั้น และดึงข้อมูลรูปภาพของเกมจาก `/games/{id}/screenshots`  
+
+**Parameters**  
+| Parameter | Type   | Required | Description |
+| --------- | ------ | -------- | ----------- |
+| id        | string | ✅        | รหัสเกม      |
+
+**Response**  
+| Field            | Type   | Description    |
+| ---------------- | ------ | -------------- |
+| id               | string | รหัสของเกมที่สุ่มได้ |
+| background_image | string | รูปภาพของเกม    |
+| description_raw  | string | คำอธิบายของเกม   |
+| tags.name        | array  | คำอธิบายแนวเกม   |
+
+---
+
+### Fetch Popular Games
+#### `GET /games`
+ดึงข้อมูลเกมทั้งหมด แล้วกรองด้วยหมวดหมู่ที่เลือก  
+
+**Parameters**  
+| Parameter | Type   | Required | Description  |
+| --------- | ------ | -------- | ------------ |
+| genre     | string | ✅        | หมวดหมู่ของเกม |
+
+**Response**  
+| Field            | Type   | Description            |
+| ---------------- | ------ | ---------------------- |
+| id               | string | รหัสของเกมที่อยู่ในหมวดหมู่นั้น |
+| background_image | string | รูปภาพของเกม            |
+| name             | string | ชื่อของเกม               |
+| rating           | number | คะแนนของเกม            |
+| platform         | array  | แพลตฟอร์มที่วางขาย        |
+
+---
+
+### Fetch Game Stores
+#### `GET /games/{id}/stores`
+ดึงข้อมูลร้านค้าที่ขายเกม โดยใช้ ID ของเกม  
+
+**Parameters**  
+| Parameter | Type   | Required | Description |
+| --------- | ------ | -------- | ----------- |
+| id        | string | ✅        | รหัสเกม      |
+
+**Response**  
+| Field | Type   | Description           |
+| ----- | ------ | --------------------- |
+| id    | number | รหัสของร้านขายเกมออนไลน์ |
+| name  | string | ชื่อของร้านขายเกม        |
+| url   | string | ลิงก์ไปยังร้านขายเกม      |
 
 ---
 
