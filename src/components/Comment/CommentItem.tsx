@@ -5,7 +5,6 @@ import { CommentType } from "@/components/Comment/CommentSection";
 import IconButton from "@/components/ui/IconButton";
 import Link from 'next/link'; // ✅ Import Link from next/link
 
-
 interface CommentItemProps {
     comment: CommentType;
     session: any;
@@ -46,7 +45,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
                     </Link>
                     <p className="text-sm text-gray-500">POSTED: {formatDate(comment.createdAt)}</p>
                     {comment.updatedAt && new Date(comment.createdAt).toISOString() !== new Date(comment.updatedAt).toISOString() && (
-                        <p className="text-sm text-gray-500">last edited: {formatDate(comment.last edited)}</p>
+                        <p className="text-sm text-gray-500">last edited: {formatDate(comment.updatedAt)}</p>
                     )}
                 </div>
                 <div>
@@ -64,7 +63,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
             {isEditing ? (
                 <div className="mt-2">
                     <textarea
-                        value={editingCommentId === comment.id ? editedComment || ` ${comment.content}` : ""}
+                        value={editingCommentId === comment.id ? editedComment || comment.content : ""}
                         onChange={(e) => setEditedComment(e.target.value)}
                         className="border p-2 rounded w-full"
                     />

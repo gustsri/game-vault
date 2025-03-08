@@ -20,7 +20,7 @@ export default function GameMedia({ gameId }: { gameId: string }) {
       if (!gameId) return;
       try {
         const trailers = await fetchGameTrailers(gameId);
-        const screenshots = await fetchGameScreenshots(gameId);
+        const screenshots  = await fetchGameScreenshots(gameId);
 
         const combinedMedia = [
           ...trailers.map((trailer: any) => ({
