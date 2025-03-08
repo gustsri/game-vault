@@ -76,6 +76,79 @@ addition.platforms
 
 
 ## API Reference
+## External API
+
+### Fetch Game Additions
+#### `GET /games/{id}/additions`
+ดึงข้อมูล DLC ของเกมที่ระบุ  
+
+**Parameters**  
+| Parameter | Type   | Required | Description |
+| --------- | ------ | -------- | ----------- |
+| id        | string | ✅        | รหัสเกม      |
+
+**Response**  
+| Field            | Type   | Description    |
+| ---------------- | ------ | -------------- |
+| name             | string | ชื่อ DLC         |
+| background_image | string | รูปภาพของ DLC   |
+| released         | string | วันที่วางจำหน่าย    |
+| rating           | number | คะแนนของ DLC   |
+| platforms.name   | string | แพลตฟอร์มที่รองรับ |
+
+---
+
+### Fetch Game Genres
+#### `GET /genres`
+ดึงข้อมูลหมวดหมู่เกมทั้งหมด  
+
+**Response**  
+| Field | Type   | Description     |
+| ----- | ------ | --------------- |
+| id    | number | รหัสของหมวดหมู่เกม |
+| name  | string | ชื่อของหมวดหมู่เกม  |
+
+---
+
+### Fetch Game Details
+#### `GET /games/{id}`
+ดึงข้อมูลเกมโดยใช้ ID  
+
+**Parameters**  
+| Parameter | Type   | Required | Description |
+| --------- | ------ | -------- | ----------- |
+| id        | string | ✅        | รหัสเกม      |
+
+**Response**  
+| Field            | Type   | Description           |
+| ---------------- | ------ | --------------------- |
+| background_image | string | รูปภาพของเกม           |
+| name             | string | ชื่อเกม                 |
+| genres           | array  | หมวดหมู่ของเกม          |
+| platform         | array  | รายชื่อแพลตฟอร์ม         |
+| description_raw  | string | คำอธิบายของเกม          |
+| tags             | array  | รายการแท็กของเกม       |
+| reddit_url       | string | ลิงก์ไปยัง Reddit ของเกม |
+
+---
+
+### Fetch Game Trailer
+#### `GET /games/{id}/movies`
+ดึงข้อมูลตัวอย่างเกมโดยใช้ ID  
+
+**Parameters**  
+| Parameter | Type   | Required | Description |
+| --------- | ------ | -------- | ----------- |
+| id        | string | ✅        | รหัสเกม      |
+
+**Response**  
+| Field    | Type   | Description            |
+| -------- | ------ | ---------------------- |
+| id       | number | รหัสของวิดีโอตัวอย่าง       |
+| data.max | string | URL ของวิดีโอที่มีคุณภาพสูงสุด |
+| preview  | string | URL รูปภาพตัวอย่างของวิดีโอ |
+
+---
 
 ## Internal API
 
