@@ -60,6 +60,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
    cd your-repo-name
 
 2.  **Install dependencies**
+   ```bash
     npm install
 
 3.  **Set up environment variables**
@@ -68,6 +69,7 @@ NEXT_PUBLIC_BASE_URL=https://api.example.com
 NEXT_PUBLIC_API_KEY=your_api_key_here
 
 4.  **Set up environment variables**
+   ```bash
     npm run dev
 
 5.  **Open your browser**
