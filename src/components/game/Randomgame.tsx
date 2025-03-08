@@ -35,7 +35,7 @@ export default function RandomGames() {
     <div className="container mx-auto p-6">
       <h1 className="text-2xl font-bold text-left mb-6 text-gray-900">Random Games</h1>
       {loading ? (
-        <p className="text-center text-black text-lg">Loading...</p>
+        <p className="text-center text-lg text-gray-600">Loading...</p>
       ) : games.length > 0 ? (
         <div className="bg-gray-200 text-black p-6 rounded-lg shadow-lg">
           <div className="flex flex-col md:flex-row gap-8">

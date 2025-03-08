@@ -18,7 +18,7 @@ export default function PopularGames() {
       setLoading(true);
       try {
         const allGenres = await fetchGenres();
-        setGenres(allGenres);
+        setGenres(allGenres.slice(0, 4)); // จำกัดแค่ 4 รูป
       } catch (error) {
         console.error("Error fetching genres:", error);
       } finally {
@@ -30,62 +30,55 @@ export default function PopularGames() {
   }, []);
 
   return (
-    <div className="container mx-auto p-6">
-      <h1 className="text-2xl font-bold text-left mb-6 text-gray-900">
-        Genres
+    <div className="container mx-auto p-4">
+      <h1 className="text-lg font-semibold text-left mb-3 text-gray-900">
+        Popular Genres
       </h1>
 
       {loading ? (
-        <p className="text-center text-lg text-gray-400">Loading...</p>
+        <p className="text-center text-lg text-gray-600">Loading...</p>
       ) : genres.length > 0 ? (
         <Swiper
           modules={[Autoplay, Pagination, Navigation]}
-          slidesPerView={1}
-          spaceBetween={20}
+          slidesPerView={2}
+          spaceBetween={6}
           loop={true}
-          // autoplay={{ delay: 10000, disableOnInteraction: false }}
-          // pagination={{ clickable: true }}
           navigation={true}
           breakpoints={{
-            375: { slidesPerView: 1, spaceBetween: 10 },
-            640: { slidesPerView: 2, spaceBetween: 10 },
-            768: { slidesPerView: 3, spaceBetween: 15 },
-            1024: { slidesPerView: 4, spaceBetween: 20 },
+            640: { slidesPerView: 2, spaceBetween: 8 },
+            768: { slidesPerView: 3, spaceBetween: 10 },
+            1024: { slidesPerView: 4, spaceBetween: 12 },
           }}
-          className="rounded-lg overflow-hidden"
+          className="rounded-md overflow-hidden"
         >
           {genres.map((genre) => (
-            <SwiperSlide key={genre.id} className="p-2">
-  <Link href={`/genres/${genre.slug}`}>
-    <div className="relative rounded-lg overflow-hidden aspect-square cursor-pointer transition-transform duration-300 hover:scale-105">
-      {/* พื้นหลังของภาพ */}
-      <div
-        className="absolute inset-0 bg-cover bg-center scale-110 transition-transform duration-300 hover:scale-100"
-        style={{
-          backgroundImage: `url(${genre.screenshots?.[0]?.image || "/default-image.jpg"})`,
-        }}
-      ></div>
+            <SwiperSlide key={genre.id} className="p-1">
+              <Link href={`/genres/${genre.slug}`}>
+                <div className="relative rounded-md overflow-hidden aspect-[3/2] cursor-pointer transition-transform duration-300 hover:scale-105">
+                  {/* Background Image */}
+                  <div
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-300 hover:scale-95"
+                    style={{
+                      backgroundImage: `url(${genre.screenshots?.[0]?.image || "/default-image.jpg"})`,
+                    }}
+                  ></div>
 
-      {/* เอฟเฟกต์สีเทาเมื่อ hover */}
-      <div className="absolute inset-0 bg-gray-900 opacity-0 transition-opacity duration-300 hover:opacity-50 z-10"></div>
+                  {/* Hover Effect */}
+                  <div className="absolute inset-0 bg-gray-900 opacity-0 transition-opacity duration-300 hover:opacity-50 z-10"></div>
 
-      {/* ข้อความ Genre */}
-      <div className="relative flex items-center justify-center h-full ">
-        <span className="px-4 py-2 text-lg font-bold text-black bg-white bg-opacity-80 rounded-lg transition-all duration-300 hover:bg-opacity-100 hover:text-blue-900">
-          {genre.name}
-        </span>
-      </div>
-    </div>
-  </Link>
-</SwiperSlide>
-
-          
-
-
+                  {/* Genre Name */}
+                  <div className="relative flex items-center justify-center h-full">
+                    <span className="px-2 py-1 text-xs font-medium text-black bg-white bg-opacity-80 rounded transition-all duration-300 hover:bg-opacity-100 hover:text-blue-900">
+                      {genre.name}
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </SwiperSlide>
           ))}
         </Swiper>
       ) : (
-        <p className="text-center text-lg text-gray-400">No genres found</p>
+        <p className="text-center text-sm text-gray-400">No genres found</p>
       )}
     </div>
   );

@@ -56,7 +56,7 @@ export default function PopularGames() {
         </h1>
 
         {loading ? (
-          <p className="text-center text-lg text-gray-700 animate-pulse">Loading...</p>
+          <p className="text-center text-lg text-gray-600">Loading...</p>
         ) : (
           GENRES.map(({ key, label }) => (
             <div key={key} className="mb-16">
