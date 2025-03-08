@@ -146,7 +146,7 @@ export default function GameDetailPage() {
               <div>
                 <h3 className="text-lg font-bold"> Ratings</h3>
                 <div className="flex items-center space-x-1"> {/* ✅ Container สำหรับดาวและข้อความ */}
-                <RatingStars rating={game.rating} showRatingText />
+                  <RatingStars rating={game.rating} showRatingText />
                 </div>
 
                 <h3 className="text-lg font-bold mt-4"> Released</h3>

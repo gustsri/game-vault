@@ -115,9 +115,6 @@ export async function PATCH(req: NextRequest) {
   return NextResponse.json(updatedComment);
 }
 
-// ลบคอมเมนต์ (เหมือนเดิม)
-// ... imports ...
-
 // ลบคอมเมนต์ (แก้ไขให้ลบ replies ที่เกี่ยวข้องด้วย)
 export async function DELETE(req: NextRequest) {
   const { commentId } = await req.json();

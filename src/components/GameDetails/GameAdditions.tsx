@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
+import RatingStars from "@/components/game/RatingStars";
 
 export default function GameAdditions() {
   const { id } = useParams();
@@ -43,8 +44,9 @@ export default function GameAdditions() {
             <div key={addition.id} className="bg-gray-100 p-4 rounded-lg shadow-md">
               <img src={addition.background_image} alt={addition.name} className="w-full h-32 object-cover rounded-md" />
               <h4 className="font-semibold mt-2">{addition.name}</h4>
+              
+              <p className="text-sm text-gray-600"><RatingStars rating={addition.rating} showRatingText /></p>
               <p className="text-sm text-gray-600">Released: {format(new Date(addition.released), 'dd MMM yyyy', { locale: enUS }) || "TBA"}</p>
-              <p className="text-sm text-gray-600">Ratings: {addition.rating ?? "N/A"}</p>
               <p className="text-sm text-gray-600">Platforms: {addition.platforms.map((p: any) => p.platform.name).join(", ")}</p>
 
               {/* เพิ่มปุ่มลิงก์ไปยังหน้าเกม DLC */}

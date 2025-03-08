@@ -46,7 +46,7 @@ const CommentItem: React.FC<CommentItemProps> = ({
                     </Link>
                     <p className="text-sm text-gray-500">POSTED: {formatDate(comment.createdAt)}</p>
                     {comment.updatedAt && new Date(comment.createdAt).toISOString() !== new Date(comment.updatedAt).toISOString() && (
-                        <p className="text-sm text-gray-500">last edited: {formatDate(comment.updatedAt)}</p>
+                        <p className="text-sm text-gray-500">last edited: {formatDate(comment.last edited)}</p>
                     )}
                 </div>
                 <div>
