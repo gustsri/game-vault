@@ -47,34 +47,6 @@ npm run dev
 เปิดเบราว์เซอร์และไปที่ http://localhost:3000 เพื่อดูเว็บแอปพลิเคชัน
 
 
-
-
-*API Usage*
-
-External API
-สำหรับการเรียกใช้ API จากภายนอก ใช้ fetch เพื่อดึงข้อมูลจาก API ที่ให้บริการโดยที่
-
-/games/{id}: ดึงข้อมูลเกมโดยใช้ ID ของเกม
-Parameters:
-    id: รหัสเกม (required)
-แล้วข้อมูลที่ใช้
-{
-  game.background_image
-   game.name
-    game.genres
-    game.platform
-    game.description_raw
-    game.tags
-    game.reddit_ur
-
-}
-/games/{game_pk}/additions: ดึงข้อมูล DLC's ของเกมโดยใช้ ID ของเกม
-addition.id
-addition.name
-addition.rating
-addition.platforms
-
-
 ## API Reference
 ## External API
 
