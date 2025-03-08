@@ -34,3 +34,44 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+# Project Name
+
+สั้นๆ เกี่ยวกับโปรเจกต์ของคุณ เช่น โปรเจกต์นี้เป็นเว็บแอปพลิเคชันสำหรับจัดการข้อมูลเกม โดยใช้ Next.js เป็นเฟรมเวิร์กหลัก
+
+## Table of Contents
+- [Installation](#installation)
+- [API Usage](#api-usage)
+  - [External API](#external-api)
+  - [Internal API](#internal-api)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## Installation
+
+ขั้นตอนการติดตั้งโปรเจกต์บนเครื่อง local:
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/your-username/your-repo-name.git
+   cd your-repo-name
+
+2.  **Install dependencies**
+    npm install
+
+3.  **Set up environment variables**
+สร้างไฟล์ .env.local ใน root directory ของโปรเจกต์ และเพิ่มค่าตัวแปร
+NEXT_PUBLIC_BASE_URL=https://api.example.com
+NEXT_PUBLIC_API_KEY=your_api_key_here
+
+4.  **Set up environment variables**
+    npm run dev
+
+5.  **Open your browser**
+เปิดเบราว์เซอร์และไปที่ http://localhost:3000 เพื่อดูเว็บแอปพลิเคชัน
+
+
+*API Usage*
