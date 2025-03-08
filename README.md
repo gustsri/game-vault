@@ -373,3 +373,5 @@ npm run dev
 | Field      | Type    | Description                 |
 | ---------- | ------- | --------------------------- |
 | isFavorite | Boolean | สถานะการชอบเกม (true/false) |
+
+
