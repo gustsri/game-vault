@@ -10,10 +10,10 @@
 
 ## 📚 Table of Contents
 - [Installation](#installation)
-- [API Usage](#api-usage)
+- [API Usage](##api-usage)
   - [External API](#external-api)
   - [Internal API](#internal-api)
-- [Troubleshooting](#troubleshooting)
+- [Troubleshooting](##troubleshooting)
 
 ---
 
