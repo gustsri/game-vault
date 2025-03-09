@@ -30,8 +30,9 @@ npm install swiper @auth/prisma-adapter date-fns react-icons framer-motion
 3.  **Set up environment variables** 
 สร้างไฟล์ .env.local ใน root directory ของโปรเจกต์ และเพิ่มค่าตัวแปร
 ```bash
-NEXT_PUBLIC_BASE_URL=https://api.example.com
 NEXT_PUBLIC_API_KEY=your_api_key_here
+NEXTAUTH_SECRET=e//your_AUTH_SECRET
+NEXTAUTH_URL=http://localhost:3000
 DATABASE_URL=”postgresql://postgres:password@locakhost:54321/gamevault”
 ```
 ต้องเพิ่ม database ด้วยปะเพราะว่าใช้
