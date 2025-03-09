@@ -14,7 +14,6 @@
   - [External API](#external-api)
   - [Internal API](#internal-api)
 - [Troubleshooting](#troubleshooting)
-- [Contributing](#contributing)
 
 ---
 
@@ -376,3 +375,14 @@ npm run dev
 | isFavorite | Boolean | สถานะการชอบเกม (true/false) |
 
 
+
+## 🚨 Troubleshooting
+1. ข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล
+ตรวจสอบว่า DATABASE_URL ในไฟล์ .env.local ถูกต้อง
+
+ตรวจสอบว่า PostgreSQL server กำลังทำงานอยู่
+
+2. ข้อผิดพลาดในการดึงข้อมูลจาก API
+ตรวจสอบว่า NEXT_PUBLIC_API_KEY ถูกต้อง
+
+ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต
