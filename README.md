@@ -1,31 +1,32 @@
-#  Game Vault
+# 🎮 Game Vault
 
-โปรเจกต์นี้เป็นเว็บแอปพลิเคชันสำหรับการดูขอข้อมูลเกมต่างๆ จาก rawg.io โดยใช้ Next.js เป็นเฟรมเวิร์กหลักเพื่อพัฒนาและจัดการการแสดงผลหน้าเว็บ รวมถึงใช้ Tailwind CSS สำหรับการตกแต่งหน้าตาของแอปพลิเคชัน ข้อมูลเกมทั้งหมดจะถูกดึงมาจากเว็บไซต์ rawg ซึ่งให้ข้อมูลเกี่ยวกับเกมต่างๆ ทั้งรายละเอียด, รูปภาพ, และข้อมูลอื่นๆ ที่เกี่ยวข้อง โดยมีการเก็บข้อมูลเข้า pgadmin4 เป็น database
+เว็บแอปพลิเคชันสำหรับดูข้อมูลเกมจาก RAWG.io โดยใช้ Next.js และ Tailwind CSS สำหรับการพัฒนาและตกแต่งหน้าตา ข้อมูลเกมจะถูกดึงมาจาก RAWG API และจัดเก็บใน PostgreSQL
 
+## 📌 Features
+- ค้นหาเกมจาก RAWG API
+- ดูรายละเอียดเกม, DLC, และตัวอย่างเกม
+- ระบบคอมเมนต์และรายการเกมที่ชอบ
+- จัดเก็บข้อมูลด้วย PostgreSQL
 
-## Table of Contents
+## 📚 Table of Contents
 - [Installation](#installation)
 - [API Usage](#api-usage)
   - [External API](#external-api)
   - [Internal API](#internal-api)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+
 ---
 
-## Installation
+## 🛠️ Installation
 
-
-1. **Clone the repository**
+### 1. Clone the repository
 ```bash
 git clone https://github.com/ImoYs/game-vault.git
 cd game-vault
-```
 2.  **Install dependencies**
 ```bash
-npm install
-npm install swiper 
-npm install @auth/prisma-adapter
-npm install date-fns
-npm install react-icons
-npm iinstall framer-motion
+npm install swiper @auth/prisma-adapter date-fns react-icons framer-motion
 ```
 3.  **Set up environment variables** 
 สร้างไฟล์ .env.local ใน root directory ของโปรเจกต์ และเพิ่มค่าตัวแปร
@@ -47,7 +48,7 @@ npm run dev
 ## API Reference
 ## External API
 
-### fetchGames Fetch Fetch 
+### fetchGames Fetch **Fetch** 
 #### `GET /games/`
 ดึงข้อมูลเกมทั้งหมด
 
