@@ -18,7 +18,7 @@ export default function PopularGames() {
       setLoading(true);
       try {
         const allGenres = await fetchGenres();
-        setGenres(allGenres.slice(0, 4)); // จำกัดแค่ 4 รูป
+        setGenres(allGenres); // Set the genres once fetched
       } catch (error) {
         console.error("Error fetching genres:", error);
       } finally {
@@ -41,9 +41,16 @@ export default function PopularGames() {
         <Swiper
           modules={[Autoplay, Pagination, Navigation]}
           slidesPerView={2}
-          spaceBetween={6}
+          spaceBetween={10}
           loop={true}
           navigation={true}
+          // autoplay={{
+          //   delay: 3000,
+          //   disableOnInteraction: false,
+          // }}
+          // pagination={{
+          //   clickable: true,
+          // }}
           breakpoints={{
             640: { slidesPerView: 2, spaceBetween: 8 },
             768: { slidesPerView: 3, spaceBetween: 10 },
