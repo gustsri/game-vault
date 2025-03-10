@@ -45,9 +45,9 @@ export default function GameAdditions() {
               <img src={addition.background_image} alt={addition.name} className="w-full h-32 object-cover rounded-md" />
               <h4 className="font-semibold mt-2">{addition.name}</h4>
               
-              <p className="text-sm text-gray-600"><RatingStars rating={addition.rating} showRatingText /></p>
-              <p className="text-sm text-gray-600">Released: {format(new Date(addition.released), 'dd MMM yyyy', { locale: enUS }) || "TBA"}</p>
-              <p className="text-sm text-gray-600">Platforms: {addition.platforms.map((p: any) => p.platform.name).join(", ")}</p>
+              <span  className="text-sm text-gray-600"><RatingStars rating={addition.rating} showRatingText /></span >
+              <span  className="text-sm text-gray-600">Released: {format(new Date(addition.released), 'dd MMM yyyy', { locale: enUS }) || "TBA"}</span >
+              <span  className="text-sm text-gray-600">Platforms: {addition.platforms.map((p: any) => p.platform.name).join(", ")}</span >
 
               {/* เพิ่มปุ่มลิงก์ไปยังหน้าเกม DLC */}
               <Link href={`/game/${addition.id}`} className="text-blue-500 hover:underline mt-2 inline-block">
