@@ -17,7 +17,7 @@ const LoadingAnimation: React.FC = () => {
             <span className="animate-move-letters delay-[0.7s]">G</span>
             <span className="animate-move-letters delay-[0.8s]">.</span>
             <span className="animate-move-letters delay-[0.9s]">.</span>
-            <span className="animate-move-letters delay-[1s]">.</span> {/* ✅ delay-[1s] */}
+            <span className="animate-move-letters delay-[1s]">.</span> 
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ interface RatingStarsProps {
   filledColor?: string;
   emptyColor?: string;
   starSize?: string;
-  showRatingText?: boolean; // ✅ เพิ่ม props สำหรับแสดงคะแนน
+  showRatingText?: boolean; // เพิ่ม props สำหรับแสดงคะแนน
 }
 
 const RatingStars = ({
@@ -15,7 +15,7 @@ const RatingStars = ({
   filledColor = "text-yellow-500",
   emptyColor = "text-gray-400",
   starSize = "h-4 w-4",
-  showRatingText = false, // ✅ ค่าเริ่มต้นเป็น false
+  showRatingText = false,
 }: RatingStarsProps) => {
   const flooredRating = Math.floor(rating || 0); // ✅ ปัดเศษลง
   const stars = [];
@@ -27,14 +27,14 @@ const RatingStars = ({
           key={i}
           className={`${starSize} ${filledColor} inline-block`}
         />
-      ); // ✅ ดาวเต็ม
+      ); // ดาวเต็ม
     } else {
       stars.push(
         <AiOutlineStar
           key={i}
           className={`${starSize} ${emptyColor} inline-block`}
         />
-      ); // ✅ ดาวเปล่า
+      ); // ดาวเปล่า
     }
   }
 
@@ -43,7 +43,7 @@ const RatingStars = ({
       {stars}
       {showRatingText && (
         <span className="text-sm text-gray-600 ml-1">
-          {rating?.toFixed(1)}/{maxRating} {/* ✅ แสดงคะแนน */}
+          {rating?.toFixed(1)}/{maxRating} {/* แสดงคะแนน */}
         </span>
       )}
     </div>

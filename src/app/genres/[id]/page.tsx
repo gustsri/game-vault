@@ -48,10 +48,10 @@ export default function Gamesgenre() {
   return (
     <div>
       <Navbar />
-      <div className="container mx-auto p-6">
-        {/* Top section: Genre title, Recommended games, and Search */}
-        <div className="mb-12">
-          <h1 className="text-3xl font-bold text-center mb-6">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Top section */}
+        <div className="mb-10">
+          <h1 className="text-2xl sm:text-3xl font-bold text-center mb-6">
             Popular {selectedGenre.toUpperCase()} Games
           </h1>
 
@@ -65,47 +65,43 @@ export default function Gamesgenre() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search games by name"
-              className="p-2 border border-gray-300 rounded-lg w-1/2"
+              className="w-full sm:w-2/3 md:w-1/2 p-2 border border-gray-300 rounded-lg"
             />
           </div>
         </div>
 
-        {/* Bottom section: Filtered games list and Load More button */}
-        <div className="max-w-screen-lg mx-auto mb-12">
+        {/* Game List */}
+        <div className="max-w-6xl mx-auto mb-12">
           {filteredGames.length > 0 ? (
             filteredGames.map((game) => (
-              <Link key={game.id} href={`/game/${game.id}`} passHref>
-                <div className="bg-gray-100 shadow-md rounded-lg overflow-hidden mb-4 flex items-center p-4 hover:shadow-lg hover:scale-105 transition-all duration-300 cursor-pointer relative">
-                  <div className="w-32 h-32 flex-shrink-0">
+              <Link key={game.id} href={`/game/${game.id}`} className="block">
+                <div className="bg-gray-100 shadow-md rounded-lg overflow-hidden mb-6 flex flex-col md:flex-row items-center p-4 hover:shadow-lg hover:scale-[1.01] transition-all duration-300 cursor-pointer">
+                  <div className="w-full md:w-32 h-48 md:h-32 flex-shrink-0 mb-4 md:mb-0">
                     <img
                       src={game.background_image || "/default-image.jpg"}
                       alt={game.name}
                       className="w-full h-full object-cover rounded-md"
                     />
                   </div>
-                  <div className="ml-4 flex-grow flex flex-col">
-                    {/* Game name at the top, aligned to the left */}
-                    <h3 className="text-lg font-semibold text-gray-900 mt-0 mb-2">
+
+                  <div className="md:ml-4 w-full">
+                    <h3 className="text-lg font-semibold text-gray-900 mb-2 text-center md:text-left">
                       {game.name}
                     </h3>
 
-                    {/* Flex container for rating, genres, and released */}
-                    <div className="flex justify-between items-center mt-2">
-                      {/* Rating: Left aligned */}
-                      <div className="text-sm text-gray-700">
-                      <RatingStars rating={game.rating} showRatingText />
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2 text-sm text-gray-700 mb-2">
+                      <div className="text-center sm:text-left">
+                        <RatingStars rating={game.rating} showRatingText />
                       </div>
 
-                      {/* Genres: Center aligned */}
                       {game.genres?.length > 0 && (
-                        <div className="text-sm text-gray-600 text-center">
+                        <div className="text-center sm:text-left text-gray-600">
                           Genres: {game.genres.map(genre => genre.name).join(", ")}
                         </div>
                       )}
 
-                      {/* Released: Right aligned */}
                       {game.released && (
-                        <div className="text-sm text-gray-500 text-right">
+                        <div className="text-center sm:text-right text-gray-500">
                           Released {new Date(game.released).toLocaleDateString('en-GB', {
                             day: '2-digit', month: 'short', year: 'numeric'
                           })}
@@ -113,22 +109,12 @@ export default function Gamesgenre() {
                       )}
                     </div>
 
-                                        <div className="mt-4">
-                      {/* Display only the first 200 characters of the description */}
-                      <p className="text-sm text-gray-600">
-                        {game.description ? game.description.substring(0, 200) : "No description available"}
-                        {/* Add 'More details' link if the description is longer than 200 characters */}
-                        {game.description && game.description.length > 200 && (
-                          <span>
-                            <Link href={`/game/${game.id}`} className="text-blue-500 ml-1">
-                              More details
-                            </Link>
-                          </span>
-                        )}
-                      </p>
-                    </div>
-
-
+                    <p className="text-sm text-gray-600 text-justify">
+                      {game.description ? game.description.substring(0, 200) : "No description available"}
+                      {game.description && game.description.length > 200 && (
+                        <span className="text-blue-500 ml-1">More details</span>
+                      )}
+                    </p>
                   </div>
                 </div>
               </Link>
@@ -142,7 +128,7 @@ export default function Gamesgenre() {
           <div className="flex justify-center mt-6">
             <button
               onClick={() => setPage((prevPage) => prevPage + 1)}
-              className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition"
             >
               Load More
             </button>
