@@ -16,16 +16,16 @@ datasource db {
 model User {
   id           String         @id @default(uuid())
   name         String
-  username     String         @unique // ✅ เพิ่ม username, unique เพื่อใช้เป็นชื่อผู้ใช้ที่ไม่ซ้ำกัน
+  username     String         @unique // เพิ่ม username, unique เพื่อใช้เป็นชื่อผู้ใช้ที่ไม่ซ้ำกัน
   email        String         @unique
   password     String
-  profileImage String?        // ✅ เพิ่ม profileImage, Optional URL หรือ path ไปยังรูปโปรไฟล์
-  bio          String?        // ✅ เพิ่ม bio, Optional คำอธิบายตัวเอง
-  socialLinks  Json?          // ✅ เพิ่ม socialLinks, Optional JSON สำหรับเก็บ links social media ต่างๆ
+  profileImage String?        // เพิ่ม profileImage, Optional URL หรือ path ไปยังรูปโปรไฟล์
+  bio          String?        // เพิ่ม bio, Optional คำอธิบายตัวเอง
+  socialLinks  Json?          // เพิ่ม socialLinks, Optional JSON สำหรับเก็บ links social media ต่างๆ
   createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt // ✅ เพิ่ม updatedAt เพื่อ track การแก้ไขล่าสุด
+  updatedAt    DateTime       @updatedAt // เพิ่ม updatedAt เพื่อ track การแก้ไขล่าสุด
   comments     Comment[]
-  favoriteGames FavoriteGame[]  // ✅ Relation to Favorite Games
+  favoriteGames FavoriteGame[]  // Relation to Favorite Games
 }
 
 model Comment {
@@ -44,15 +44,15 @@ model Comment {
   @@index([gameId]) 
 }
 
-model FavoriteGame { // ✅ Define Model FavoriteGame
+model FavoriteGame { // Define Model FavoriteGame
   id             String @id @default(uuid())
   userId         String
-  externalGameId Int // ✅ เปลี่ยนชื่อ field และ type เป็น Int
-  gameName       String // ✅ เพิ่ม gameName เพื่อเก็บชื่อเกม (ดึงจาก RAWG API ตอนเพิ่ม favorite, ลดการ query API ซ้ำๆ)
+  externalGameId Int // เปลี่ยนชื่อ field และ type เป็น Int
+  gameName       String // เพิ่ม gameName เพื่อเก็บชื่อเกม (ดึงจาก RAWG API ตอนเพิ่ม favorite, ลดการ query API ซ้ำๆ)
   user           User   @relation(fields: [userId], references: [id])
 
   @@index([userId])
-  @@index([externalGameId]) // ✅ เปลี่ยน index เป็น externalGameId
-  @@unique([userId, externalGameId]) // ✅ เพิ่ม unique constraint
+  @@index([externalGameId]) // เปลี่ยน index เป็น externalGameId
+  @@unique([userId, externalGameId]) // เพิ่ม unique constraint
   @@map("favorite_games")
 }

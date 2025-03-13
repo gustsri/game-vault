@@ -52,14 +52,48 @@ export default function GameList() {
     loadGenres();
   }, []);
 
-  return loading ? <LoadingSkeleton /> : <GameListContent games={games} genres={genres} hasMore={hasMore} setPage={setPage} />;
+  return loading ? (
+    <LoadingSkeleton />
+  ) : (
+    <GameListContent 
+      games={games} 
+      genres={genres} 
+      hasMore={hasMore} 
+      setPage={setPage}
+      searchInput={searchInput}
+      setSearchInput={setSearchInput}
+      search={search}
+      setSearch={setSearch}
+      selectedGenre={selectedGenre}
+      setSelectedGenre={setSelectedGenre}
+    />
+  );
 }
 
-function GameListContent({ games, genres, hasMore, setPage }: { games: any[]; genres: any[]; hasMore: boolean; setPage: (value: any) => void }) {
-  const [searchInput, setSearchInput] = useState<string>("");
-  const [search, setSearch] = useState<string>("");
-  const [selectedGenre, setSelectedGenre] = useState<string>("");
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false); // ✅ State for dropdown visibility
+function GameListContent({ 
+  games, 
+  genres, 
+  hasMore, 
+  setPage,
+  searchInput,
+  setSearchInput,
+  search,
+  setSearch,
+  selectedGenre,
+  setSelectedGenre
+}: { 
+  games: any[]; 
+  genres: any[]; 
+  hasMore: boolean; 
+  setPage: (value: any) => void;
+  searchInput: string;
+  setSearchInput: (value: string) => void;
+  search: string;
+  setSearch: (value: string) => void;
+  selectedGenre: string;
+  setSelectedGenre: (value: string) => void;
+}) {
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const filteredGames = games.filter((game) => {
     const matchesSearch = game.name.toLowerCase().includes(search.toLowerCase());
@@ -69,42 +103,51 @@ function GameListContent({ games, genres, hasMore, setPage }: { games: any[]; ge
     return matchesSearch && matchesGenre;
   });
 
-  const handleGenreSelect = (genreName: string) => { // ✅ Function to handle genre selection
+  const handleGenreSelect = (genreName: string) => {
     setSelectedGenre(genreName);
-    setIsDropdownOpen(false); // Close dropdown after selection
+    setIsDropdownOpen(false);
   };
 
   return (
     <div className="container mx-auto p-6 bg-gray-100 rounded-lg shadow-md">
       <h1 className="text-3xl font-bold text-center mb-4">List of all games</h1>
 
-      <form className="max-w-3xl mx-auto flex space-x-4 mb-6">
-        <div className="relative w-full">
-          <input
-            type="search"
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                setSearch(searchInput);
-              }
-            }}
-            className="block w-full p-4 text-sm border border-gray-300 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500"
-            placeholder="Search games..."
-          />
+      <div className="max-w-3xl mx-auto flex space-x-4 mb-6">
+        {/* Search Form - แยกออกมาจาก dropdown */}
+        <div className="flex-grow">
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            setSearch(searchInput);
+          }}>
+            <div className="flex space-x-4">
+              <input
+                type="search"
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                className="block w-full p-4 text-sm border border-gray-300 rounded-lg bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500"
+                placeholder="Search games..."
+              />
+              
+              <button
+                type="submit"
+                className="text-white bg-gray-900 hover:bg-gray-700 font-medium rounded-lg text-sm px-4 py-2"
+              >
+                Search
+              </button>
+            </div>
+          </form>
         </div>
 
-        {/* Genre Dropdown Button and Menu */}
+        {/* Genre Dropdown - แยกออกมาจาก form */}
         <div className="relative">
-          {/* Dropdown Button */}
           <button
             id="dropdownHoverButton"
-            onClick={() => setIsDropdownOpen(!isDropdownOpen)} // Toggle dropdown visibility on click
-            className="bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-lg text-sm px-4 py-2 inline-flex items-center" // 📌 Style button as gray
+            onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            className="bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium rounded-lg text-sm px-4 py-2 h-full inline-flex items-center"
             type="button"
           >
-            {selectedGenre || 'All Genres'} <svg className="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
+            {selectedGenre || 'All Genres'} 
+            <svg className="w-2.5 h-2.5 ms-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 10 6">
               <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m1 1 4 4 4-4" />
             </svg>
           </button>
@@ -112,13 +155,14 @@ function GameListContent({ games, genres, hasMore, setPage }: { games: any[]; ge
           {/* Dropdown Menu */}
           <div
             id="dropdownHover"
-            className={`${isDropdownOpen ? 'block' : 'hidden'} absolute z-10 bg-white divide-y divide-gray-100 rounded-lg shadow-md w-44`} // ✅ Show/hide based on state
+            className={`${isDropdownOpen ? 'block' : 'hidden'} absolute z-10 bg-white divide-y divide-gray-100 rounded-lg shadow-md w-44`}
           >
             <ul className="py-2 text-sm text-gray-700" aria-labelledby="dropdownHoverButton">
               <li>
                 <button
-                  onClick={() => handleGenreSelect("")} // Select "All Genres"
-                  className="block px-4 py-2 hover:bg-gray-100 w-full text-left" // Style as button, full width
+                  onClick={() => handleGenreSelect("")}
+                  className="block px-4 py-2 hover:bg-gray-100 w-full text-left"
+                  type="button"
                 >
                   All Genres
                 </button>
@@ -127,8 +171,9 @@ function GameListContent({ games, genres, hasMore, setPage }: { games: any[]; ge
                 genres.map((genre) => (
                   <li key={genre.id}>
                     <button
-                      onClick={() => handleGenreSelect(genre.name)} // Select specific genre
-                      className="block px-4 py-2 hover:bg-gray-100 w-full text-left" // Style as button, full width
+                      onClick={() => handleGenreSelect(genre.name)}
+                      className="block px-4 py-2 hover:bg-gray-100 w-full text-left"
+                      type="button"
                     >
                       {genre.name}
                     </button>
@@ -137,22 +182,14 @@ function GameListContent({ games, genres, hasMore, setPage }: { games: any[]; ge
               ) : (
                 <li>
                   <button disabled className="block px-4 py-2 w-full text-left text-gray-400 cursor-not-allowed">
-                    Loading Genres...</button>
+                    Loading Genres...
+                  </button>
                 </li>
               )}
             </ul>
           </div>
         </div>
-
-        {/* Search Button */}
-        <button
-          type="button"
-          onClick={() => setSearch(searchInput)}
-          className="text-white bg-gray-900 hover:bg-gray-700 font-medium rounded-lg text-sm px-4 py-2"
-        >
-          Search
-        </button>
-      </form>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 mb-6">
         {filteredGames.length > 0 ? (
