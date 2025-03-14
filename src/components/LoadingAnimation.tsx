@@ -2,8 +2,8 @@ import React from 'react';
 
 const LoadingAnimation: React.FC = () => {
   return (
-    <div className="body-container flex justify-center items-center min-h-screen w-full bg-black text-black  font-montserrat overflow-hidden radial-gradient-bg"> {/* ✅ text-white */}
-      <div className="flex justify-center items-center w-full max-w-lg text-black  text-white relative mx-auto mb-0 px-8"> {/* ✅ text-white */}
+    <div className="body-container flex justify-center items-center min-h-screen w-full bg-black text-black  font-montserrat overflow-hidden radial-gradient-bg"> {/* text-white */}
+      <div className="flex justify-center items-center w-full max-w-lg text-black  text-white relative mx-auto mb-0 px-8"> {/* text-white */}
         {/* Loading Container */}
         <div className="w-full max-w-[520px] text-center text-black  relative mx-0 my-8 before:content-[''] before:absolute before:w-full before:h-[3px] before:bg-black before:bottom-0 before:left-0 before:rounded-full before:animate-moving-line">
           {/* Loading Text */}

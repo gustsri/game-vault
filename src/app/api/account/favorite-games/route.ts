@@ -17,8 +17,8 @@ export async function GET() {
         const favoriteGames = await prisma.favoriteGame.findMany({
             where: { userId: userId },
             select: {
-                externalGameId: true, // ✅ ดึง externalGameId
-                gameName: true,       // ✅ ดึง gameName
+                externalGameId: true, //ดึง externalGameId
+                gameName: true,       //ดึง gameName
             },
         });
 

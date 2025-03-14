@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { fetchGameStores, storeMapping  } from "@/utils/api/stores"; // ✅ ใช้ฟังก์ชันที่แยกไว้
+import { fetchGameStores, storeMapping  } from "@/utils/api/stores"; // ใช้ฟังก์ชันที่แยกไว้
 
 interface GameStoresProps {
     gameId: string;

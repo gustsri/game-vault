@@ -5,8 +5,8 @@ import { useParams } from 'next/navigation';
 import Navbar from "@/components/Navbar/Navbar";
 import Link from 'next/link';
 import Image from 'next/image';
-import { FaFacebook, FaTwitter, FaLink } from 'react-icons/fa'; // ✅ Import React Icons for social links
-import LoadingAnimation from '@/components/LoadingAnimation'; // 📌 Import LoadingAnimation 
+import { FaFacebook, FaTwitter, FaLink } from 'react-icons/fa';
+import LoadingAnimation from '@/components/LoadingAnimation'; 
 
 interface UserProfile {
   id: string;
@@ -58,7 +58,7 @@ const ProfilePage = () => {
   }, [userId]);
 
   if (loading) {
-    return <LoadingAnimation />; // 📌 Use LoadingAnimation component
+    return <LoadingAnimation />;
   }
 
   if (error) {
@@ -72,7 +72,7 @@ const ProfilePage = () => {
   return (
     <>
       <Navbar />
-      {/* ✅ Add background color to the whole page */}
+      {/* Add background color to the whole page */}
       <div className="bg-gray-50 py-10">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 

@@ -44,8 +44,6 @@ export default function GameMedia({ gameId }: { gameId: string }) {
     fetchMedia();
   }, [gameId]);
 
-  // No need for the preload useEffect, we'll handle it in onSlideChange
-
   if (!media.length) {
     return <p className="text-gray-400 text-center">No media available</p>;
   }

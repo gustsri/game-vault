@@ -11,14 +11,14 @@ import GameAdditions from "@/components/GameDetails/GameAdditions";
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { useSession } from "next-auth/react";
-// ✅ Import React Icons
-import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai'; // ✅ Import Star Icons
-import LoadingAnimation from '@/components/LoadingAnimation'; // 📌 Import LoadingAnimation 
+
+import { AiOutlineHeart, AiFillHeart } from 'react-icons/ai'; // Import Star Icons
+import LoadingAnimation from '@/components/LoadingAnimation'; 
 import RatingStars from "@/components/game/RatingStars";
 
 
 export default function GameDetailPage() {
-  const [game, setGame] = useState<any>(null); // 📌 Define type for game state
+  const [game, setGame] = useState<any>(null);
   const { id } = useParams() as { id: string };
   const [isExpanded, setIsExpanded] = useState(false);
   const [showAllTags, setShowAllTags] = useState(false);
@@ -26,7 +26,7 @@ export default function GameDetailPage() {
   const { data: session } = useSession();
   const [isFavorite, setIsFavorite] = useState(false);
 
-  const [isLoading, setIsLoading] = useState(true); // ✅ เพิ่ม isLoading state, เริ่มต้น true
+  const [isLoading, setIsLoading] = useState(true); // เพิ่ม isLoading state, เริ่มต้น true
 
   const fetchData = useCallback(async () => {
     if (!id) return;
@@ -39,7 +39,7 @@ export default function GameDetailPage() {
 
     } catch (error) {
       console.error("Error fetching game details:", error);
-      setIsLoading(false); // ✅ Set isLoading เป็น false หลัง error
+      setIsLoading(false); // Set isLoading เป็น false หลัง error
     }
   }, [id]);
 
@@ -97,12 +97,12 @@ export default function GameDetailPage() {
     fetchFavoriteStatus();
   }, [fetchData, session, id]);
 
-  if (isLoading) { // ✅ เพิ่มเงื่อนไข isLoading
-    return <LoadingAnimation />; // 📌 Use LoadingAnimation component
+  if (isLoading) { 
+    return <LoadingAnimation />; 
   }
 
   if (!game) {
-    return <p className="text-center text-gray-500">Error: Game details not found.</p>; // ✅ เปลี่ยน Error 
+    return <p className="text-center text-gray-500">Error: Game details not found.</p>;
   }
 
   const pcPlatform = game?.platforms?.find((p) => p.platform.id === 4);
@@ -145,7 +145,7 @@ export default function GameDetailPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4"> {/* Stack genres and platforms on small */}
               <div>
                 <h3 className="text-lg font-bold"> Ratings</h3>
-                <div className="flex items-center space-x-1"> {/* ✅ Container สำหรับดาวและข้อความ */}
+                <div className="flex items-center space-x-1"> {/* Container สำหรับดาวและข้อความ */}
                   <RatingStars rating={game.rating} showRatingText />
                 </div>
 

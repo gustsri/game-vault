@@ -5,7 +5,7 @@ import { useSession } from "next-auth/react";
 import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import Alert from "@/components/Alert";
-import CommentItem, { CommentType } from "./CommentItem"; // ✅ Import CommentItem and CommentType
+import CommentItem, { CommentType } from "./CommentItem"; // Import CommentItem and CommentType
 
 export { CommentType }; // Re-export CommentType for easier access
 
@@ -141,7 +141,7 @@ export default function CommentSection({ gameId }: { gameId: string }) {
               replies: rootComment.replies?.filter(reply => reply.id !== commentId) || []
             }));
           } else { // If deleting a root comment (ปรับปรุง)
-            return prevComments.filter(c => c.id !== commentId); // ✅ Filter root comment ออก (replies จะถูกลบที่ backend แล้ว)
+            return prevComments.filter(c => c.id !== commentId); // Filter root comment ออก (replies จะถูกลบที่ backend แล้ว)
           }
         });
         setShowAlert(true);

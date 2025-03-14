@@ -5,7 +5,7 @@ import { useSession, signOut } from "next-auth/react";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar/Navbar";
-import Link from 'next/link'; // ✅ Import Link from next/link
+import Link from 'next/link'; 
 
 export default function AccountPage() {
   const { data: session, status } = useSession();
@@ -21,20 +21,20 @@ export default function AccountPage() {
   const [socialLinks, setSocialLinks] = useState<any>({ website: "", twitter: "", facebook: "" });
   const [favoriteGames, setFavoriteGames] = useState<string[]>([]);
   const [isEditing, setIsEditing] = useState(false);
-  const [favoriteGameList, setFavoriteGameList] = useState<any[]>([]); // ✅ State สำหรับ Favorite Game List
+  const [favoriteGameList, setFavoriteGameList] = useState<any[]>([]); // State สำหรับ Favorite Game List
 
   useEffect(() => {
     if (status === "authenticated") {
       // Fetch account data from API
       const fetchAccountData = async () => {
         try {
-          const res = await fetch('/api/account/get'); // ✅ เรียก API /api/account/get
+          const res = await fetch('/api/account/get'); // เรียก API /api/account/get
           if (!res.ok) {
             throw new Error(`HTTP error! status: ${res.status}`);
           }
-          const data = await res.json(); // ✅ Parse JSON response
-          console.log("API Response Data:", data); // ✅ Log API response เพื่อตรวจสอบ
-          // ✅ Set state variables ด้วยข้อมูลจาก API response
+          const data = await res.json(); 
+          console.log("API Response Data:", data);
+          //  Set state variables ด้วยข้อมูลจาก API response
           setName(data.name || "");
           setUsername(data.username || "");
           setEmail(data.email || "");
@@ -47,15 +47,15 @@ export default function AccountPage() {
           setMessage("Failed to load account information."); // Handle error appropriately
         }
       };
-      const fetchFavoriteGamesList = async () => { // ✅ Function fetch favorite games
+      const fetchFavoriteGamesList = async () => { // Function fetch favorite games
         try {
-          const res = await fetch('/api/account/favorite-games'); // ✅ เรียก API /api/account/favorite-games
+          const res = await fetch('/api/account/favorite-games'); // เรียก API /api/account/favorite-games
           if (!res.ok) {
             throw new Error(`HTTP error! status: ${res.status}`);
           }
           const favoriteGamesData = await res.json();
-          console.log("API Favorite Games Data:", favoriteGamesData); // Log API response เพื่อตรวจสอบ
-          setFavoriteGameList(favoriteGamesData); // ✅ Set favoriteGameList state
+          console.log("API Favorite Games Data:", favoriteGamesData); 
+          setFavoriteGameList(favoriteGamesData); // Set favoriteGameList state
         } catch (error) {
           console.error("Error fetching favorite games list:", error);
           setMessage("Failed to load favorite games.");
@@ -63,11 +63,11 @@ export default function AccountPage() {
       };
 
       fetchAccountData();
-      fetchFavoriteGamesList(); // ✅ เรียก fetchFavoriteGamesList ด้วย
+      fetchFavoriteGamesList(); // เรียก fetchFavoriteGamesList 
     } else if (status === "unauthenticated") {
       router.push("/auth/signin");
     }
-  }, [status, router]); // ✅ Dependency array คือ status และ router (เอา session ออก)
+  }, [status, router]); // Dependency array คือ status และ router (เอา session ออก)
 
 
 
@@ -96,18 +96,18 @@ export default function AccountPage() {
   };
 
   const handleEditClick = () => {
-    setIsEditing(true); // ✅ Enable editing mode
+    setIsEditing(true); // Enable editing mode
   };
 
 
-  const handleRemoveFavorite = async (gameIdToRemove: number) => { // ✅ Function handleRemoveFavorite
+  const handleRemoveFavorite = async (gameIdToRemove: number) => { //Function handleRemoveFavorite
     try {
-      const res = await fetch('/api/favorite/favorite-game', { // ✅ เรียก API /api/favorite/favorite-game (DELETE)
+      const res = await fetch('/api/favorite/favorite-game', { // เรียก API /api/favorite/favorite-game (DELETE)
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ gameId: gameIdToRemove.toString() }), // ✅ ส่ง gameIdToRemove ไปใน body
+        body: JSON.stringify({ gameId: gameIdToRemove.toString() }), // ส่ง gameIdToRemove ไปใน body
       });
 
       if (!res.ok) {
@@ -115,13 +115,13 @@ export default function AccountPage() {
         throw new Error(errorData?.message || `Failed to remove favorite game: ${res.status}`);
       }
 
-      setFavoriteGameList(prevList => prevList.filter(game => game.externalGameId !== gameIdToRemove)); // ✅ Update favoriteGameList state
+      setFavoriteGameList(prevList => prevList.filter(game => game.externalGameId !== gameIdToRemove)); // Update favoriteGameList state
 
-      setMessage("Game removed from favorites."); // ✅ แสดง success message
+      setMessage("Game removed from favorites."); // แสดง success message
       // Optionally, you can also update `isFavorite` state in GameDetailPage if needed
     } catch (error: any) {
       console.error("Error removing favorite game:", error.message);
-      setMessage(`Error removing favorite game: ${error.message}`); // ✅ แสดง error message
+      setMessage(`Error removing favorite game: ${error.message}`); // แสดง error message
     }
   };
 
@@ -157,7 +157,7 @@ export default function AccountPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
+                      disabled={!isEditing}
                     />
                   </div>
 
@@ -171,7 +171,7 @@ export default function AccountPage() {
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
+                      disabled={!isEditing}
                     />
                   </div>
 
@@ -185,7 +185,7 @@ export default function AccountPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
+                      disabled={!isEditing}
                     />
                   </div>
 
@@ -200,7 +200,7 @@ export default function AccountPage() {
                       onChange={(e) => setPassword(e.target.value)}
                       className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                       placeholder="Leave blank to keep current"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
+                      disabled={!isEditing}
                     />
                   </div>
 
@@ -214,7 +214,7 @@ export default function AccountPage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
+                      disabled={!isEditing} //  Disable input based on isEditing state
                     />
                   </div>
 
@@ -231,7 +231,7 @@ export default function AccountPage() {
                       onChange={(e) => setProfileImage(e.target.value)}
                       className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                       placeholder="URL to your profile image"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
+                      disabled={!isEditing}
                     />
                   </div> */}
 
@@ -246,7 +246,7 @@ export default function AccountPage() {
                       rows={3}
                       className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                       placeholder="Write a short bio about yourself"
-                      disabled={!isEditing} // ✅ Disable input based on isEditing state
+                      disabled={!isEditing}
                     />
                   </div>
 
@@ -262,7 +262,7 @@ export default function AccountPage() {
                           onChange={(e) => setSocialLinks({ ...socialLinks, website: e.target.value })}
                           className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                           placeholder="Your website URL"
-                          disabled={!isEditing} // ✅ Disable input based on isEditing state
+                          disabled={!isEditing}
                         />
                       </div>
                       <div>
@@ -274,7 +274,7 @@ export default function AccountPage() {
                           onChange={(e) => setSocialLinks({ ...socialLinks, twitter: e.target.value })}
                           className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                           placeholder="Your Twitter profile URL"
-                          disabled={!isEditing} // ✅ Disable input based on isEditing state
+                          disabled={!isEditing}
                         />
                       </div>
                       <div>
@@ -286,7 +286,7 @@ export default function AccountPage() {
                           onChange={(e) => setSocialLinks({ ...socialLinks, facebook: e.target.value })}
                           className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                           placeholder="Your Facebook profile URL"
-                          disabled={!isEditing} // ✅ Disable input based on isEditing state
+                          disabled={!isEditing} 
                         />
                       </div>
                     </div>
@@ -295,19 +295,19 @@ export default function AccountPage() {
                 </div>
 
               </div>
-              <div className="px-4 py-3 bg-gray-50 text-right sm:px-6 flex justify-between"> {/* ✅ Flex container for buttons */}
+              <div className="px-4 py-3 bg-gray-50 text-right sm:px-6 flex justify-between"> {/* Flex container for buttons */}
                 <button
-                  type="button" // ✅ Change type to "button" to prevent form submission
-                  onClick={isEditing ? handleUpdate : handleEditClick} // ✅ Call handleUpdate if editing, else handleEditClick
+                  type="button" // Change type to "button" to prevent form submission
+                  onClick={isEditing ? handleUpdate : handleEditClick} 
                   className="text-white bg-gray-800 hover:bg-gray-700 font-medium rounded-lg text-sm px-4 py-2"
                 >
-                  {isEditing ? "Update Account" : "Edit Account"} {/* ✅ Conditional button text */}
+                  {isEditing ? "Update Account" : "Edit Account"} {/* Conditional button text */}
                 </button>
               </div>
 
             </form>
 
-            {/* ✅ Favorite Games Section - ปรับ UI Link */}
+            {/* Favorite Games Section - ปรับ UI Link */}
             <div className="mt-8">
               <h3 className="text-lg font-medium leading-6 text-gray-900">Favorite Games</h3>
               <ul className="mt-4">
@@ -315,7 +315,7 @@ export default function AccountPage() {
                   <li key={favGame.externalGameId} className="bg-gray-100 p-4 rounded-md mb-2 flex items-center justify-between">
                     <div>
                       <h4 className="font-semibold">{favGame.gameName}</h4>
-                      {/* ✅ เปลี่ยนจาก <p> เป็น <Link> */}
+                      {/* เปลี่ยนจาก <p> เป็น <Link> */}
                       <Link href={`/game/${favGame.externalGameId}`} className="text-blue-500 text-sm hover:underline cursor-pointer">
                         View Detail Game
                       </Link>

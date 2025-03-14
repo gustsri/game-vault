@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   }
 
   const userId = session.user.id;
-  const { name, username, email, password, profileImage, bio, socialLinks, favoriteGames } = await req.json(); // ✅ รับ fields ใหม่
+  const { name, username, email, password, profileImage, bio, socialLinks, favoriteGames } = await req.json(); 
 
   try {
     const existingUser = await prisma.user.findUnique({ where: { email } });
@@ -20,14 +20,14 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ message: "Email already in use" }, { status: 400 });
     }
 
-    const updatedData: any = { name, email, username }; // ✅ username included
+    const updatedData: any = { name, email, username }; //  username included
 
     if (password) {
       const hashedPassword = await bcrypt.hash(password, 12);
       updatedData.password = hashedPassword;
     }
 
-    // ✅ เพิ่ม fields ใหม่ใน updatedData
+    //  เพิ่ม fields ใหม่ใน updatedData
     if (profileImage) updatedData.profileImage = profileImage;
     if (bio) updatedData.bio = bio;
     if (socialLinks) updatedData.socialLinks = socialLinks;

@@ -3,7 +3,7 @@ import { format } from 'date-fns';
 import { enUS } from 'date-fns/locale';
 import { CommentType } from "@/components/Comment/CommentSection";
 import IconButton from "@/components/ui/IconButton";
-import Link from 'next/link'; // ✅ Import Link from next/link
+import Link from 'next/link'; // Import Link from next/link
 
 interface CommentItemProps {
     comment: CommentType;
@@ -38,8 +38,8 @@ const CommentItem: React.FC<CommentItemProps> = ({
         <div key={comment.id} className="border-b py-4">
             <div className="flex justify-between items-start">
                 <div className="mr-4">
-                    <Link href={`/profile/${comment.userId}`}> {/* ✅ Wrap ชื่อผู้ใช้ด้วย Link */}
-                        <p className="font-bold hover:underline cursor-pointer"> {/* ✅ Style link */}
+                    <Link href={`/profile/${comment.userId}`}> {/* Wrap ชื่อผู้ใช้ด้วย Link */}
+                        <p className="font-bold hover:underline cursor-pointer"> {/* Style link */}
                             {comment.user?.name || "Unknown User"}
                         </p>
                     </Link>
