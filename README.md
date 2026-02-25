@@ -1,5 +1,5 @@
 # 🎮 Game Vault
-
+ 
 เว็บแอปพลิเคชันสำหรับดูข้อมูลเกมจาก RAWG.io โดยใช้ Next.js และ Tailwind CSS สำหรับการพัฒนาและตกแต่งหน้าตา ข้อมูลเกมจะถูกดึงมาจาก RAWG API และจัดเก็บใน PostgreSQL
 
 ## 📌 Features
